@@ -1,0 +1,30 @@
+doctype html
+html(lang='vi')
+    head
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        title Kh&aacute;ch S&#x1EA1;n Sang Tr&#x1ECD;ng | &Dstrok;&#x1EB7;t Ph&ograve;ng
+        script(src='https://cdn.tailwindcss.com/3.4.16')
+        link(rel='preconnect', href='https://fonts.googleapis.com')
+        link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin='')
+        link(href='https://fonts.googleapis.com/css2?family=Pacifico&display=swap', rel='stylesheet')
+        link(href='https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap', rel='stylesheet')
+        link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css')
+        link(rel="stylesheet", href="/client/css/style.css")
+        link(rel="stylesheet", href="/General/general.css")
+    body.bg-white
+        include ../partials/header.pug
+        block main
+        include ../partials/footer.pug
+
+        //- script boostrap
+        script(src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js")
+        script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.min.js")
+        //- script
+        script.
+            const roomTypes = JSON.parse(decodeURIComponent("!{encodeURIComponent(JSON.stringify(roomTypes))}"));
+        script(src="/client/js/script.js")
+        script(src="/General/general.js")
+        //- chat bot tidio
+        <script src="//code.tidio.co/ifdqs7aiji6iienqiur6j6hdtcmphisv.js" async></script>
+        

@@ -1,0 +1,64 @@
+extends ../../layouts/default-login.pug
+block main
+    .min-h-screen.flex.items-center.justify-center.overflow-hidden.bg-gray-100
+        // Background Video
+        .fixed.inset-0.w-full.h-full.overflow-hidden
+            img.bg-video(src='https://readdy.ai/api/search-image?query=luxury%20hotel%20scenery%20with%20mountain%20lake%20view%2C%20serene%20water%2C%20rocks%2C%20natural%20landscape%2C%20cinematic%20lighting%2C%20ultra%20realistic%2C%208k%20resolution%2C%20professional%20photography&width=1920&height=1080&seq=hotel1&orientation=landscape', alt='Background')
+            .bg-overlay
+        // Particles Effect
+        #particles-js
+        // Login Form Container
+        .form-container.animate-float.relative.w-full.max-w-md.px-6.py-8.mx-auto
+            .glassmorphism.rounded-xl.p-8.animate-fadeIn(style='animation-delay: 0.2s')
+                // Logo
+                .text-center.mb-8
+                    h1.text-4xl.text-white.animate-pulse-slow
+                        | Duc Joey
+                    p.mt-2.text-sm(class='text-white/80') Luxury Hotel &amp; Resort
+                // Login Form
+                form.space-y-6
+                    h2.text-2xl.font-semibold.text-white.text-center.mb-6.animate-fadeIn(style='animation-delay: 0.4s')
+                        | &Dstrok;&abreve;ng nh&#x1EAD;p
+                    // Email Input
+                    .animate-fadeIn(style='animation-delay: 0.6s')
+                        .relative
+                            .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                                i.ri-mail-line(class='text-white/70')
+                            input.input-glassmorphism.w-full.pl-10.pr-4.py-3.text-white.outline-none.rounded-lg.border-none(type='email', class='placeholder-white/60', placeholder='Email của bạn', required='')
+                    // Password Input
+                    .animate-fadeIn(style='animation-delay: 0.8s')
+                        .relative
+                            .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                                i.ri-lock-line(class='text-white/70')
+                            input.input-glassmorphism.w-full.pl-10.pr-4.py-3.text-white.outline-none.rounded-lg.border-none(type='password', class='placeholder-white/60', placeholder='Mật khẩu', required='')
+                    // Remember Me & Forgot Password
+                    .flex.items-center.justify-between.animate-fadeIn(style='animation-delay: 1s')
+                        label.custom-checkbox.flex.items-center
+                            input.sr-only(type='checkbox')
+                            span.checkmark
+                            span.text-white.ml-7 Ghi nh&#x1EDB; &dstrok;&abreve;ng nh&#x1EAD;p
+                        a.text-sm.transition-colors.duration-300(href='#', class='text-white/80 hover:text-white') Qu&ecirc;n m&#x1EAD;t kh&#x1EA9;u
+                    // Login Button
+                    button.w-full.bg-primary.text-white.py-3.rounded-button.transition-all.duration-300.flex.items-center.justify-center.animate-fadeIn.whitespace-nowrap(type='submit', class='hover:bg-blue-700 !rounded-button', style='animation-delay: 1.2s')
+                        span Đăng nhập
+                    
+                    // Social Login
+                    .relative.flex.items-center.justify-center.my-6.animate-fadeIn(style='animation-delay: 1.4s')
+                        .flex-grow.h-px(class='bg-white/20')
+                        span.mx-4.text-sm(class='text-white/70') ho&#x1EB7;c &dstrok;&abreve;ng nh&#x1EAD;p v&#x1EDB;i
+                        .flex-grow.h-px(class='bg-white/20')
+                    .grid.grid-cols-3.gap-3.animate-fadeIn(style='animation-delay: 1.6s')
+                        button.btn-social.flex.items-center.justify-center.p-3.rounded-lg.transition-all.duration-300.whitespace-nowrap(type='button', class='bg-white/10 hover:bg-white/20 !rounded-button')
+                            .w-6.h-6.flex.items-center.justify-center
+                                i.ri-google-fill.text-white
+                        button.btn-social.flex.items-center.justify-center.p-3.rounded-lg.transition-all.duration-300.whitespace-nowrap(type='button', class='bg-white/10 hover:bg-white/20 !rounded-button')
+                            .w-6.h-6.flex.items-center.justify-center
+                                i.ri-facebook-fill.text-white
+                        button.btn-social.flex.items-center.justify-center.p-3.rounded-lg.transition-all.duration-300.whitespace-nowrap(type='button', class='bg-white/10 hover:bg-white/20 !rounded-button')
+                            .w-6.h-6.flex.items-center.justify-center
+                                i.ri-apple-fill.text-white
+                    // Register Link
+                    .text-center.mt-6.animate-fadeIn(style='animation-delay: 1.8s')
+                        p(class='text-white/80')
+                            | Ch&#x1B0;a c&oacute; t&agrave;i kho&#x1EA3;n? 
+                            a.text-white.transition-all.duration-300(href='#', class='hover:underline') Đăng ký ngay

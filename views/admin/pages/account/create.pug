@@ -1,0 +1,75 @@
+extends ../../layouts/default.pug
+include ../../mixins/alert.pug
+include ../../mixins/alert-error.pug
+block main
+    if(role.permissions.includes("roles-category_delete"))
+        +alert-success(5000)
+        +alert-error(10000)
+        body.bg-gray-50.min-h-screen
+            .max-w-6xl.mx-auto.p-6
+                // Header
+                .bg-white.rounded-lg.shadow-sm.p-6.mb-2
+                    .flex.justify-between.items-center
+                        div
+                            h1.text-2xl.font-bold.text-gray-900.mb-2 Add account
+                            p.text-gray-600 Create account for the phone store 
+                // form
+                .bg-white.rounded-lg.shadow-sm.p-6
+                    form(
+                        action=`/admin/accounts/create`
+                        method='POST', 
+                        enctype='multipart/form-data',
+                    )
+                        // Basic Information
+                        .space-y-4
+                            h2.text-lg.font-semibold.text-gray-900 Basic information
+                            .grid.gap-4
+                                div(class="form-group")
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1(for="fullName") Full name
+                                    input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(type='text', name='fullName' id="fullName", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                div(class="form-group")
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1(for="address") Address
+                                    input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(type='text', name='address' id="address", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+
+                            .grid.gap-4
+                                div(class="form-group")
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1(for="phone") Phone number
+                                    input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(type='tel', name='phone' id="phone", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                div(class="form-group")
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1(for="email") Email
+                                    input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(type='email', name='email' id="email", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                // Avatar Upload
+                                div(class="form-group md:col-span-2")
+                                    label.block.text-sm.font-medium.text-gray-700(for="avatar") Avatar
+                                    input(upload-image-input type='file', id="avatar", name='avatar', accept='image/*', class='form-control-file')
+                                    img(src="", class="image-preview" upload-image-preview)
+                        // Account Information
+                        .space-y-4.pt-6
+                            h2.text-lg.font-semibold.text-gray-900 Account information
+                            .grid.gap-4
+                                div(class="form-group")
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1(for="user") Username
+                                    input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(type='text', name='username', id="username", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                div(class="form-group")
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1(for="password") Password
+                                    input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(type='password', name='password', id="password", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                div(class="form-group")
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1(for="role_id") Role
+                                    select.w-full.px-4.py-2.border.border-gray-300.rounded-sm(name='role_id', id="role_id", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                        option(value='', disabled selected) --Choose--
+                                        each item in roles
+                                            option(value=item.id) #{item.title}
+                                .flex.items-center.gap-6        
+                                    div.flex.items-center.gap-2(class="form-group form-check form-check-inline")
+                                        input(type="radio", name="status", id="statusActive", value="active", class="form-check-input" checked)
+                                        label(for="statusActive", class="form-check-label") Active
+                                    div.flex.items-center.gap-2(class="form-group form-check form-check-inline")
+                                        input(type="radio", name="status", id="statusInactive", value="inactive", class="form-check-input")
+                                        label(for="statusInactive", class="form-check-label") Inactive
+                            // Form Actions
+                            .flex.justify-start.gap-3.pt-6.border-t.border-gray-200
+                                a.px-6.py-2.border.border-gray-300.rounded-lg.transition-colors.whitespace-nowrap(href='/admin/accounts', class='hover:bg-gray-50 !rounded-button') Cancel
+                                button.bg-primary.text-white.px-4.py-2.whitespace-nowrap.transition-colors(type='submit', class='!rounded-button hover:bg-green-600')
+                                    | Add new
+    else 
+        h1 Không truy cập được trang này

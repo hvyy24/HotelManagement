@@ -1,0 +1,324 @@
+extends ../../layouts/default.pug
+include ../../mixins/filter-status.pug
+include ../../mixins/search.pug
+include ../../mixins/alert.pug
+include ../../mixins/form-change-multi.pug
+
+block main
+    if(role.permissions.includes("rooms-category_view"))
+        +alert-success(5000)
+        main.container.mx-auto.px-4.pt-4.pb-13        
+            .flex.items-center.justify-between.mb-4
+                h1.text-2xl.font-bold.text-gray-800
+                    | Hotel room management
+            // Filter and Search
+            .card.py-2.px-4.bg-white.rounded.shadow-sm
+                .row.card-header.text-lg.font-semibold.text-gray-700 Filter and Search
+                div(class="card-body flex flex-col md:flex-row justify-between my-2 ")
+                    //- filter
+                    +filter-status(filterStatus) 
+                    //- search
+                    +search()
+
+            // Stats Cards
+            .grid.grid-cols-1.gap-6.mb-5.mt-5(class='md:grid-cols-2 lg:grid-cols-4')
+                .bg-white.p-4.rounded.shadow-sm.border.border-gray-100
+                    .flex.items-center.justify-between.mb-4
+                        h3.text-blue-500.text-sm.font-medium All rooms
+                        .w-10.h-10.rounded-full.bg-grey-100.flex.items-center.justify-center.text-blue-500
+                            i.ri-hotel-line.text-xl
+                    p.text-3xl.font-bold.text-blue-800 #{totalRooms}
+                    p.text-sm.text-grey-500.mt-2 All rooms
+                .bg-white.p-4.rounded.shadow-sm.border.border-gray-100
+                    .flex.items-center.justify-between.mb-4
+                        h3.text-red-500.text-sm.font-medium Booked
+                        .w-10.h-10.rounded-full.bg-red-100.flex.items-center.justify-center.text-red-500
+                            i.ri-door-lock-line.text-xl
+                    p.text-3xl.font-bold.text-red-800 #{totalBooked}
+                    p.text-xs.text-grey-500.mt-1
+                        | #{totalRooms > 0 ? ((totalBooked / totalRooms * 100).toFixed(1)) : 0}%
+                    p.text-sm.text-grey-500.mt-2 Status: Booked
+                .bg-white.p-4.rounded.shadow-sm.border.border-gray-100
+                    .flex.items-center.justify-between.mb-4
+                        h3.text-green-500.text-sm.font-medium Available
+                        .w-10.h-10.rounded-full.bg-blue-100.flex.items-center.justify-center.text-green-500
+                            i.ri-door-open-line.text-xl
+                    p.text-3xl.font-bold.text-green-800 #{totalAvailable}
+                    p.text-xs.text-gray-500.mt-1
+                        | #{totalRooms > 0 ? ((totalAvailable / totalRooms * 100).toFixed(1)) : 0}%
+                    p.text-sm.text-gray-500.mt-2 Status: Available
+                .bg-white.p-4.rounded.shadow-sm.border.border-gray-100
+                    .flex.items-center.justify-between.mb-4
+                        h3.text-yellow-500.text-sm.font-medium Cleaning and Under Maintenance
+                        .w-10.h-10.rounded-full.bg-yellow-100.flex.items-center.justify-center.text-yellow-500
+                            i.ri-building-circle-line.text-xl
+                    p.text-3xl.font-bold.text-yellow-800 #{totalCleaning + totalMaintenance}
+                    p.text-xs.text-gray-500.mt-1
+                        | #{totalRooms > 0 ? (((totalCleaning + totalMaintenance) / totalRooms * 100).toFixed(1)) : 0}%
+                    p.text-sm.text-gray-500.mt-2 Cleaning + Under Maintenance
+
+            // Room Management
+            .bg-white.p-6.rounded.shadow-sm.border.border-gray-100.mb-8
+                .flex.items-center.justify-start.mb-3
+                    h2.text-xl.font-bold.text-gray-800 Room list
+                //- multi-change
+                .flex.items-center.justify-between
+                    if(role.permissions.includes("rooms-category_delete"))
+                        +form-change-multi()
+                    // Nút Thêm phòng
+                    if(role.permissions.includes("rooms-category_create"))
+                        a(
+                            href="http://localhost:3000/admin/room/create"
+                            type="button"
+                            class="px-4 py-2 bg-primary text-white rounded-sm whitespace-nowrap hover:bg-primary/90 flex items-center gap-2 mb-2"
+                        )
+                            i.ri-add-line.text-lg
+                            | Add Room
+                
+                //- danh sách phòng
+                .overflow-x-auto
+                    table(class="min-w-full divide-y divide-gray-200" checkbox-multi)
+                        thead
+                            tr
+                                th
+                                    input(type="checkbox" name="checkall")
+                                th.px-6.py-3.bg-gray-50.text-left.text-xs.font-medium.text-gray-500.uppercase.tracking-wider
+                                    | Image
+                                th.px-6.py-3.bg-gray-50.text-left.text-xs.font-medium.text-gray-500.uppercase.tracking-wider
+                                    | Room Code
+                                th.px-6.py-3.bg-gray-50.text-left.text-xs.font-medium.text-gray-500.uppercase.tracking-wider
+                                    | Room Type 
+                                th.px-6.py-3.bg-gray-50.text-left.text-xs.font-medium.text-gray-500.uppercase.tracking-wider
+                                    | Created Date               
+                                th.px-6.py-3.bg-gray-50.text-left.text-xs.font-medium.text-gray-500.uppercase.tracking-wider
+                                    | Status
+                                th.px-6.py-3.bg-gray-50.text-left.text-xs.font-medium.text-gray-500.uppercase.tracking-wider
+                                    | Price
+                                th.px-6.py-3.bg-gray-50.text-left.text-xs.font-medium.text-gray-500.uppercase.tracking-wider
+                                    | Room Location
+                                th.px-6.py-3.bg-gray-50.text-left.text-xs.font-medium.text-gray-500.uppercase.tracking-wider
+                                    | Actions
+
+                        tbody.bg-white.divide-y.divide-gray-200
+                            each item in rooms
+                                tr
+                                    td
+                                        input(
+                                            type="checkbox"
+                                            name="id"
+                                            value=item._id
+                                        )
+                                    td.px-6.py-4.whitespace-nowrap
+                                        img.w-20.h-14.object-cover.rounded(src=item.thumbnail, alt=item.roomType + ' image')
+                                    td.px-6.py-4.whitespace-nowrap
+                                        .text-sm.font-medium.text-gray-900 P#{item.roomNumber}
+                                    td.px-6.py-4.whitespace-nowrap
+                                        .text-sm.text-gray-900 #{item.roomType}
+                                    //- người tạo
+                                    td
+                                        if item.createdBy
+                                            if item.createdBy.createAt
+                                                - var formattedDate = moment(item.createdBy.createAt).isValid() ? moment(item.createdBy.createAt).format("HH:mm:ss - DD/MM/YY") : "Ngày không hợp lệ"
+                                                p= formattedDate
+                                        else
+                                            p It doesn't have the created date
+
+                                    //- status
+                                    td.px-6.py-4.whitespace-nowrap
+                                        if (item.status === 'Available')
+                                            a(
+                                                href="javascript:;"
+                                                data-status="Available"
+                                                data-id=item._id
+                                                button-change-status
+                                            )
+                                                span(class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 transition-colors cursor-pointer hover:bg-green-600 hover:text-white") #{item.status}
+                                        else if(item.status === 'Booked')
+                                            a(
+                                                href="javascript:;"
+                                                data-status="Booked"
+                                                data-id=item._id
+                                                button-change-status
+                                            )
+                                                span(class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800 transition-colors cursor-pointer hover:bg-red-600 hover:text-white") #{item.status}
+                                        else if(item.status === 'Cleaning')
+                                            a(
+                                                href="javascript:;"
+                                                data-status="Cleaning"
+                                                data-id=item._id
+                                                button-change-status
+                                            )
+                                                span(class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800 transition-colors cursor-pointer hover:bg-yellow-500 hover:text-white") #{item.status}
+                                        else 
+                                            a(
+                                                href="javascript:;"
+                                                data-status="Under Maintenance"
+                                                data-id=item._id
+                                                button-change-status
+                                            )
+                                                span(class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800 transition-colors cursor-pointer hover:bg-gray-600 hover:text-white") #{item.status}
+                                        //- change-status
+                                        form(
+                                            action=""
+                                            method="POST"
+                                            id="form-change-status"
+                                            data-path=`/admin/room/change-status/`
+                                        )
+                                    //- price
+                                    td.px-6.py-4.whitespace-nowrap.text-sm.text-gray-900
+                                        | #{item.price}$
+                                    //- vị trí
+                                    td.px-6.py-4.whitespace-nowrap.text-sm.text-gray-900
+                                        input(
+                                            type="number"
+                                            value=item.position
+                                            min="1"
+                                            name="position"
+                                            class="w-16 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+                                        )
+                                    td.px-6.py-4.whitespace-nowrap.text-sm.font-medium
+                                        .flex.space-x-2
+                                            button.text-primary.view-room-btn(class='hover:text-primary/80', data-id= item._id data-room-id=item.roomNumber)
+                                                .w-8.h-8.flex.items-center.justify-center
+                                                    i.ri-eye-line    
+                                            if(role.permissions.includes("rooms-category_delete"))
+                                                button.text-red-500.delete-room-btn(class='hover:text-red-700', data-room-id=rooms.roomNumber data-id =item._id button-delete)
+                                                    .w-8.h-8.flex.items-center.justify-center
+                                                        i.ri-delete-bin-line
+                                    //- form delete
+                                    form#form-delete-room(action="" method="POST" data-path="/admin/room/delete/id?_PATCH" style="display:none")
+                                        input(type="hidden" name="_method" value="DELETE")
+                                        // Success Modal
+                                        #successModal.fixed.inset-0.z-50.hidden
+                                            .absolute.inset-0.bg-black.bg-opacity-50
+                                            .absolute.transform.w-full.max-w-md.bg-white.rounded-lg.shadow-xl(class='top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2')
+                                                .p-4.flex.flex-col.items-center
+                                                    .w-8.h-12.mb-4.flex.items-center.justify-center.rounded-full.bg-green-100.text-green-500
+                                                        i.ri-checkbox-circle-line.text-3xl
+                                                    h3.text-xl.font-semibold.text-center.text-gray-800.mb-2 Xoá phòng thành công!
+                                                    button#closeSuccessModal.mt-4.px-4.py-2.bg-green-500.text-white.rounded(type='button') Đóng
+
+                                        // Error Modal
+                                        #errorModal.fixed.inset-0.z-50.hidden
+                                            .absolute.inset-0.bg-black.bg-opacity-50
+                                            .absolute.transform.w-full.max-w-md.bg-white.rounded-lg.shadow-xl(class='top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2')
+                                                .p-4.flex.flex-col.items-center
+                                                    .w-8.h-12.mb-4.flex.items-center.justify-center.rounded-full.bg-red-100.text-red-500
+                                                        i.ri-close-circle-line.text-3xl
+                                                    h3.text-xl.font-semibold.text-center.text-gray-800.mb-2 Xoá phòng thất bại!
+                                                    button#closeErrorModal.mt-4.px-4.py-2.bg-red-500.text-white.rounded(type='button') Đóng
+                    //- Pagination
+                    .flex.items-center.justify-between.mt-6
+                        .text-sm.text-gray-500
+                            | Show #{(currentPage - 1) * 5 + 1}-#{Math.min(currentPage * 5, totalRooms)} of #{totalRooms} all room
+                        nav
+                            ul.inline-flex.items-center.-space-x-px
+                                // Nút Previous
+                                li
+                                    button.w-8.h-8.flex.items-center.justify-center.rounded-l.border.border-gray-300.bg-white.text-gray-500(
+                                        class='hover:bg-gray-50',
+                                        disabled=(currentPage === 1),
+                                        onclick=(currentPage === 1 ? null : `window.location='?page=${currentPage - 1}'`),
+                                        ariaLabel='Trang trước'
+                                    )
+                                        i.ri-arrow-left-s-line
+                                // Các nút số trang
+                                each page in Array(totalPages).fill().map((_, i) => i + 1)
+                                    li
+                                        if page === currentPage
+                                            button.w-8.h-8.flex.items-center.justify-center.border.border-gray-300.bg-primary.text-white.font-semibold #{page}
+                                        else
+                                            button.w-8.h-8.flex.items-center.justify-center.border.border-gray-300.bg-white.text-gray-700(
+                                                class='hover:bg-gray-50',
+                                                onclick=`window.location='?page=${page}'`
+                                            ) #{page}
+                                // Nút Next
+                                li
+                                    button.w-8.h-8.flex.items-center.justify-center.rounded-r.border.border-gray-300.bg-white.text-gray-500(
+                                        class='hover:bg-gray-50',
+                                        disabled=(currentPage === totalPages),
+                                        onclick=(currentPage === totalPages ? null : `window.location='?page=${currentPage + 1}'`),
+                                        ariaLabel='Trang sau'
+                                    )
+                                        i.ri-arrow-right-s-line
+
+            // View/Edit Room Modal
+            #viewRoomModal(class="fixed inset-0 z-50 hidden")
+                .absolute(class="inset-0 bg-black bg-opacity-50")
+                .absolute(class="top-1/2 left-1/2 transform w-full max-w-2xl bg-white rounded-lg shadow-xl -translate-x-1/2 -translate-y-1/2")
+                    .flex.items-center.justify-between.p-4.border-b(class="flex items-center justify-between p-4 border-b")
+                        h3(class="text-lg font-semibold text-gray-800")
+                            | Room details:
+                            span#roomIdDisplay(class="text-primary ml-1")
+                        button#closeViewRoomModal(type="button" class="text-gray-400 hover:text-gray-500")
+                            .w-6.h-6.flex.items-center.justify-center(class="w-6 h-6 flex items-center justify-center")
+                            i(class="ri-close-line text-xl")
+                    div(class="p-6 max-h-[90vh] overflow-y-auto")
+                        div(class="flex flex-col gap-4 md:flex-row")
+                            // Ảnh
+                            .md(class="md:w-2/5")
+                                .bg-gray-100.rounded-lg.overflow-hidden.mb-3(class="bg-gray-100 rounded-lg overflow-hidden mb-3")
+                                    img#roomMainImage(src="" alt="Room Image" class="w-full h-52 object-cover")
+                                .grid.grid-cols-3.gap-2#roomThumbnails(class="grid grid-cols-3 gap-2")
+                            // Thông tin
+                            .md(class="md:w-3/5")
+                                .flex.justify-between.mb-6(class="flex justify-between mb-6")
+                                    div
+                                        h4#roomNameDisplay(class="text-lg font-semibold text-gray-800") #{room.roomType} room
+                                        p(class="text-gray-500") Room number: #{room.roomNumber}
+                                            span#roomCodeDisplay
+                                    div
+                                        span#roomStatusDisplay(class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-green-100 text-green-800") Trống
+                                .grid.grid-cols-2.gap-4.mb-6(class="grid grid-cols-2 gap-4 mb-6")
+                                    div
+                                        p(class="text-sm text-gray-500") Room type
+                                        p#roomTypeDisplay(class="font-medium") #{room.roomType}
+                                    div
+                                        p(class="text-sm text-gray-500") Price
+                                        p#roomPriceDisplay(class="font-medium") #{room.price} / Night
+                                    div
+                                        p(class="text-sm text-gray-500") Capacity
+                                        p#roomCapacityDisplay(class="font-medium") #{room.capacity}
+                                    div
+                                        p(class="text-sm text-gray-500") Area
+                                        p#roomAreaDisplay(class="font-medium") #{room.area}
+                                .mb-6
+                                    p(class="text-sm text-gray-500 mb-2") Amenities
+                                    .flex.flex-wrap.gap-2#roomAmenityTags(class="flex flex-wrap gap-2")
+                                    // JS sẽ render các tag tiện nghi ở đây
+                                .mb-6
+                                    p(class="text-sm text-gray-500 mb-2") Desc
+                                    p#roomDescDisplay(class="text-sm text-gray-700") #{room.description}
+                                
+                                .flex.space-x-3(class="flex space-x-3")
+                                    if(role.permissions.includes("rooms-category_edit"))
+                                        a#editRoomBtn(href=`/admin/room/edit/${room._id}` class="text-center flex-1 px-4 py-2 bg-primary text-white rounded whitespace-nowrap hover:bg-primary/90")
+                                            | Edit
+                                    button#cancelViewRoomBtn(type="button" class="text-center flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded whitespace-nowrap hover:bg-gray-50")
+                                        | Cancel
+
+                        // Edit Form (Hidden by default)
+                        
+
+            // Delete Confirmation Modal
+            #deleteConfirmModal.fixed.inset-0.z-50.hidden
+                .absolute.inset-0.bg-black.bg-opacity-50
+                .absolute.transform.w-full.max-w-md.bg-white.rounded-lg.shadow-xl(class='top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2')
+                    .p-6
+                        .w-16.h-16.mx-auto.mb-4.flex.items-center.justify-center.rounded-full.bg-red-100.text-red-500
+                            i.ri-error-warning-line.text-3xl
+                        h3.text-xl.font-semibold.text-center.text-gray-800.mb-2
+                            | X&aacute;c nh&#x1EAD;n x&oacute;a ph&ograve;ng
+                        p.text-center.text-gray-600.mb-6
+                            | B&#x1EA1;n c&oacute; ch&#x1EAF;c ch&#x1EAF;n mu&#x1ED1;n x&oacute;a ph&ograve;ng 
+                            span#deleteRoomId.font-semibold P101
+                            |? H&agrave;nh &dstrok;&#x1ED9;ng n&agrave;y kh&ocirc;ng th&#x1EC3; ho&agrave;n t&aacute;c.
+                        .flex.justify-center.space-x-4
+                            button#cancelDelete.px-4.py-2.border.border-gray-300.rounded.text-gray-700.whitespace-nowrap(class='hover:bg-gray-50 !rounded-button')
+                                | H&#x1EE7;y
+                            button#confirmDelete.px-4.py-2.bg-red-500.text-white.rounded.whitespace-nowrap(class='hover:bg-red-600 !rounded-button')
+                                | X&oacute;a ph&ograve;ng
+        //- Scripts
+        script(src="/admin/js/room.js")
+    else
+        h1 Không có quyền truy cập

@@ -1,0 +1,115 @@
+:where([class^="ri-"])::before {
+  content: "\f3c2";
+}
+.dark {
+  color-scheme: dark;
+}
+.sidebar-expanded {
+  width: 250px;
+  transition: width 0.3s ease;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 8px;
+  font-size: 14px;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+.sidebar-collapsed {
+  width: 70px;
+  transition: width 0.3s ease;
+}
+.main-expanded {
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+.main-collapsed {
+  margin-left: 70px;
+  transition: margin-left 0.3s ease;
+}
+@media (max-width: 768px) {
+  .sidebar-expanded {
+    width: 250px;
+    left: 0;
+  }
+  .sidebar-collapsed {
+    width: 0;
+    left: -70px;
+  }
+  .main-expanded,
+  .main-collapsed {
+    margin-left: 0;
+  }
+}
+.custom-checkbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #4caf50;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+}
+.custom-checkbox:checked {
+  background-color: #4caf50;
+}
+.custom-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.theme-switch {
+  position: relative;
+  width: 50px;
+  height: 24px;
+}
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 24px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+input:checked + .slider {
+  background-color: #4caf50;
+}
+input:checked + .slider:before {
+  transform: translateX(26px);
+}

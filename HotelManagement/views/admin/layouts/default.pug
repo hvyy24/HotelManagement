@@ -1,0 +1,39 @@
+
+doctype html 
+html  
+    head 
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        title Qu&#x1EA3;n l&yacute; Kh&aacute;ch s&#x1EA1;n - T&#x1ED5;ng quan
+        script(src='https://cdn.tailwindcss.com/3.4.16')
+        link(rel='preconnect', href='https://fonts.googleapis.com')
+        link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin='')
+        link(rel="stylesheet", href="https://cdn.quilljs.com/1.3.6/quill.snow.css")
+        link(href='https://fonts.googleapis.com/css2?family=Pacifico&display=swap', rel='stylesheet')
+        link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css')
+        script(src='https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js')  
+            
+            
+        //- css
+        link(rel="stylesheet", href="/admin/css/dashboard.css")
+        link(rel="stylesheet", href="/admin/css/room.css")
+        link(rel="stylesheet", href="/General/general.css")
+    body.bg-gray-50.transition-colors.duration-300(class='dark:bg-gray-900') 
+        if(role.permissions.length > 0)
+            #main-content.main-expanded.transition-all.duration-300
+                #room-management.block  
+                    include ../partials/header.pug
+                    block main
+            include ../partials/sider.pug
+
+            //- script boostrap
+            script(src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js")
+            script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.min.js")
+            block scripts
+            //- script
+            script.
+                window.roomsData = !{JSON.stringify(rooms)};  
+            script.
+                window.roomsData = !{roomsData};
+            script(src="/admin/js/dashboard.js")
+            script(src="/General/general.js")

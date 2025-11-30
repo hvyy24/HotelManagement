@@ -1,0 +1,73 @@
+extends ../../layouts/default.pug
+include ../../mixins/alert.pug
+include ../../mixins/alert-error.pug
+block main
+    if(role.permissions.includes("accounts-category_view"))
+        +alert-success(5000)
+        +alert-error(5000)
+        body.bg-gray-50.min-h-screen
+            .max-w-6xl.mx-auto.p-6
+                // Header
+                .bg-white.rounded-lg.shadow-sm.p-6.mb-2
+                    .flex.justify-between.items-center
+                        div
+                            h1.text-2xl.font-bold.text-gray-900.mb-2 Account List
+                            p.text-gray-600 Account manegement for the hotel
+                        if(role.permissions.includes("accounts-category_create"))
+                            a.bg-primary.text-white.px-3.py-2.whitespace-nowrap.transition-colors(class='!rounded-button hover:bg-green-600' href='/admin/accounts/create')
+                                i.ri-user-add-line
+                                | Add new account
+                // user list
+                .bg-white.rounded-lg.shadow-sm.overflow-hidden
+                    .overflow-x-auto
+                        table.w-full
+                            thead.bg-gray-50.border-b.border-gray-200
+                                tr  
+                                    th.text-left.py-4.px-6.font-semibold.text-gray-900 STT
+                                    th.text-left.py-4.px-6.font-semibold.text-gray-900 Account
+                                    th.text-left.py-4.px-6.font-semibold.text-gray-900 Role
+                                    th.text-left.py-4.px-6.font-semibold.text-gray-900 Status
+                                    if(role.permissions.includes("accounts-category_delete"))
+                                        th.text-right.py-4.px-6.font-semibold.text-gray-900 Action
+                            tbody.divide-y.divide-gray-200
+                                each item, index in records
+                                    tr(class='hover:bg-gray-50')
+                                        td.py-4.px-6 #{index + 1}
+                                        td.py-4.px-6
+                                            .flex.items-center.gap-3
+                                                img(src=item.avatar alt=item.fullName class="w-10 h-10 rounded-full flex items-center justify-center")
+                                                div
+                                                    .font-medium.text-gray-900 #{item.fullName}
+                                                    .text-sm.text-gray-500 #{item.email}
+                                        td.py-4.px-6
+                                            if(item.role.title == "Admin")
+                                                span.inline-flex.items-center.rounded-full.text-xs.font-medium.bg-purple-100.text-purple-800(class='px-2.5 py-0.5')
+                                                    | #{item.role.title}
+                                            if(item.role.title == "Hotel Management")
+                                                span.inline-flex.items-center.rounded-full.text-xs.font-medium.bg-green-100.text-green-800(class='px-2.5 py-0.5')
+                                                    | #{item.role.title}
+                                            if(item.role.title == "Housekeeping")
+                                                span.inline-flex.items-center.rounded-full.text-xs.font-medium.bg-yellow-100.text-yellow-800(class='px-2.5 py-0.5')
+                                                    | #{item.role.title}
+                                            if(item.role.title == "Receptionist")
+                                                span.inline-flex.items-center.rounded-full.text-xs.font-medium.bg-orange-100.text-orange-800(class='px-2.5 py-0.5')
+                                                    | #{item.role.title}
+
+                                        td.py-4.px-6
+                                            if(item.status == "active")
+                                                span.inline-flex.items-center.rounded-full.text-xs.font-medium.bg-green-100.text-green-800(class='px-2.5 py-0.5')
+                                                    | #{item.status}
+                                            else 
+                                                span.inline-flex.items-center.rounded-full.text-xs.font-medium.bg-red-100.text-red-800(class='px-2.5 py-0.5')
+                                                    | #{item.status}
+                                        if(role.permissions.includes("accounts-category_delete"))   
+                                            td.py-4.px-6 
+                                                .flex.justify-end.gap-2
+                                                    a.p-2.rounded-lg.transition-colors(class='hover:bg-gray-100' href=`/admin/accounts/edit/${item.id}`)
+                                                        .w-5.h-5.flex.items-center.justify-center
+                                                            i.ri-edit-line.text-gray-500
+                                                    a.p-2.rounded-lg.transition-colors(class='hover:bg-gray-100') 
+                                                        .w-5.h-5.flex.items-center.justify-center
+                                                            i.ri-delete-bin-line.text-red-500
+    else 
+        h1 Không có quyền truy cập

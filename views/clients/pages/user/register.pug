@@ -1,0 +1,76 @@
+extends ../../layouts/default-login.pug
+include ../../../admin/mixins/alert.pug
+include ../../../admin/mixins/alert-error.pug
+block main 
+    +alert-success(5000)
+    +alert-error(5000)
+    // Background Video
+    .fixed.inset-0.w-full.h-full.overflow-hidden
+        img.bg-video(src='https://readdy.ai/api/search-image?query=luxury%20hotel%20scenery%20with%20mountain%20lake%20view%2C%20serene%20water%2C%20rocks%2C%20natural%20landscape%2C%20cinematic%20lighting%2C%20ultra%20realistic%2C%208k%20resolution%2C%20professional%20photography&width=1920&height=1080&seq=hotel1&orientation=landscape', alt='Background')
+        .bg-overlay
+    // Particles Effect
+    #particles-js
+    // Registration Form Container
+    .form-container.animate-float.relative.w-full.max-w-md.py-10.mx-auto
+        .glassmorphism.rounded-xl.p-8.animate-fadeIn(style='animation-delay: 0.2s;')
+            // Logo
+            .text-center.mb-8
+                h1.text-4xl.text-white.animate-pulse-slow(class="font-['Pacifico']") Duc Joey
+                p.mt-2.text-sm(class='text-white/80') Hotel Booking System
+            // Registration Form
+            form(
+                class="space-y-6"
+                action="/user/register"
+                method="POST"
+            )
+                h2.text-2xl.font-semibold.text-white.text-center.mb-6.animate-fadeIn(style='animation-delay: 0.4s;') Register an account
+                // Full Name Input
+                .animate-fadeIn(style='animation-delay: 0.6s;' class="form-group")
+                    .relative
+                        .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                            i.ri-user-line(class='text-white/70')
+                        input.input-glassmorphism.w-full.pl-10.pr-4.py-3.text-white.outline-none.rounded-lg.border-none(type='text', class='form-control placeholder-white/60', id="fullName", name="fullName", placeholder='Full name', required='')
+                // Email Input
+                .animate-fadeIn(style='animation-delay: 0.8s;' class="form-group")
+                    .relative
+                        .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                            i.ri-mail-line(class='text-white/70')
+                        input.input-glassmorphism.w-full.pl-10.pr-4.py-3.text-white.outline-none.rounded-lg.border-none(type='email', class='form-control -white/60', id="email", name="email", placeholder='Email', required='')
+                // Phone Input
+                .animate-fadeIn(style='animation-delay: 1s;' class="form-group")
+                    .relative
+                        .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                            i.ri-phone-line(class='text-white/70')
+                        input.input-glassmorphism.w-full.pl-10.pr-4.py-3.text-white.outline-none.rounded-lg.border-none(type='tel', class='form-control placeholder-white/60', id="phone", name="phone", placeholder='Phone', required='')
+                // Password Input
+                .animate-fadeIn(style='animation-delay: 1.2s;' class="form-group")
+                    .relative
+                        .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                            i.ri-lock-line(class='text-white/70')
+                        input.input-glassmorphism.w-full.pl-10.pr-4.py-3.text-white.outline-none.rounded-lg.border-none(type='password', class='form-control placeholder-white/60', id="password", name="password", placeholder='Password', required='')
+
+                // Register Button
+                div(class="form-group")
+                    button.w-full.bg-primary.text-white.py-3.rounded-button.transition-all.duration-300.flex.items-center.justify-center.animate-fadeIn.whitespace-nowrap(type='submit', class='hover:bg-blue-700 !rounded-button', style='animation-delay: 1.8s;')
+                        span Register
+                        i.ri-arrow-right-line.ml-2
+                // Social Registration
+                .relative.flex.items-center.justify-center.my-6.animate-fadeIn(style='animation-delay: 2s;')
+                    .flex-grow.h-px(class='bg-white/20')
+                    span.mx-4.text-sm(class='text-white/70') or register with 
+                    .flex-grow.h-px(class='bg-white/20')
+                .grid.grid-cols-3.gap-3.animate-fadeIn(style='animation-delay: 2.2s;')
+                    button.btn-social.flex.items-center.justify-center.p-3.rounded-lg.transition-all.duration-300.whitespace-nowrap(type='button', class='bg-white/10 hover:bg-white/20 !rounded-button')
+                        .w-6.h-6.flex.items-center.justify-center
+                            i.ri-google-fill.text-white
+                    button.btn-social.flex.items-center.justify-center.p-3.rounded-lg.transition-all.duration-300.whitespace-nowrap(type='button', class='bg-white/10 hover:bg-white/20 !rounded-button')
+                        .w-6.h-6.flex.items-center.justify-center
+                            i.ri-facebook-fill.text-white
+                    button.btn-social.flex.items-center.justify-center.p-3.rounded-lg.transition-all.duration-300.whitespace-nowrap(type='button', class='bg-white/10 hover:bg-white/20 !rounded-button')
+                        .w-6.h-6.flex.items-center.justify-center
+                            i.ri-apple-fill.text-white
+                // Login Link
+                .text-center.mt-6.animate-fadeIn(style='animation-delay: 2.4s;')
+                    p(class='text-white/80')
+                    | Already have an account
+                    a.text-white.transition-all.duration-300(href='/user/login', class='hover:underline')  Login

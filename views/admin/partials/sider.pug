@@ -1,0 +1,127 @@
+// Sidebar
+aside#sidebar.sidebar-expanded.fixed.top-0.left-0.h-full.bg-white.shadow-lg.z-30.overflow-hidden.transition-all.duration-300(class='dark:bg-gray-800')
+    .p-4.flex.items-center.justify-between.border-b(class='dark:border-gray-700')
+        .flex.items-center
+            span.text-primary.text-2xl.sidebar-logo(class="font-['Pacifico']") Duc Joey
+        button#toggle-sidebar.w-8.h-8.flex.items-center.justify-center.text-gray-500.transition-colors(class='hover:text-primary dark:text-gray-300 dark:hover:text-white')
+            i.ri-menu-fold-line.ri-lg.sidebar-expanded-icon
+            i.ri-menu-unfold-line.ri-lg.sidebar-collapsed-icon.hidden
+    nav.mt-4.overflow-y-auto.scrollbar-thin.scrollbar-thumb-gray-400.scrollbar-track-transparent.h-screen.overflow-y-auto(class="max-h-[calc(100vh-64px)]")
+
+        ul.space-y-1
+            //- hệ thống
+            li.text-xs.text-gray-400.uppercase.tracking-wider.px-4.pt-2.pb-1 System
+
+            li
+                a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                    href='http://localhost:3000/admin/dashboard'
+                    class=`${sidebarPage === 'overview' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                )
+                    .w-8.h-8.flex.items-center.justify-center
+                        i.ri-dashboard-line.ri-lg
+                    span.ml-3.sidebar-text Over view
+            //- hoạt động
+            li.text-xs.text-gray-400.uppercase.tracking-wider.px-4.pt-4.pb-1 Activity Management
+            //- quản lý đặt phòng
+            if(role.permissions.includes("bookings-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='#'
+                        class=`${sidebarPage === 'booking' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-calendar-check-line.ri-lg
+                        span.ml-3.sidebar-text Booking Management
+            //- quản lý phòng
+            if(role.permissions.includes("rooms-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='http://localhost:3000/admin/room'
+                        class=`${sidebarPage === 'room' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-hotel-bed-line.ri-lg
+                        span.ml-3.sidebar-text Room Management
+            //- dịch vụ
+            if(role.permissions.includes("services-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='#'
+                        class=`${sidebarPage === 'service' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-service-line.ri-lg
+                        span.ml-3.sidebar-text Service Management
+            //- nhân sự
+            if(role.permissions.includes("staffs-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='#'
+                        class=`${sidebarPage === 'staff' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-team-line.ri-lg
+                        span.ml-3.sidebar-text Staff Management
+            //- quản lý doanh thu
+            if(role.permissions.includes("revenues-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='#'
+                        class=`${sidebarPage === 'revenue' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-money-dollar-circle-line.ri-lg
+                        span.ml-3.sidebar-text Revenue Management
+            //- quản lý nội dung
+            li.text-xs.text-gray-400.uppercase.tracking-wider.px-4.pt-4.pb-1 Context
+            //- quan lý bài viết
+            if(role.permissions.includes("posts-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='#'
+                        class=`${sidebarPage === 'post' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-article-line.ri-lg
+                        span.ml-3.sidebar-text Post Management
+            // 🔐 PHÂN QUYỀN & TÀI KHOẢN
+            li.text-xs.text-gray-400.uppercase.tracking-wider.px-4.pt-4.pb-1 Authentication & Account
+            //- nhóm quyền
+            if(role.permissions.includes("roles-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='http://localhost:3000/admin/roles'
+                        class=`${sidebarPage === 'roles' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-article-line.ri-lg
+                        span.ml-3.sidebar-text Role
+
+            //- phan quyen
+            if(role.permissions.includes("permissions-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='http://localhost:3000/admin/roles/permissions'
+                        class=`${sidebarPage === 'permissions' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-article-line.ri-lg
+                        span.ml-3.sidebar-text Authentication
+            //- Tài khoản
+            if(role.permissions.includes("accounts-category_view"))
+                li
+                    a.flex.items-center.py-3.px-4.border-l-4.transition-colors(
+                        href='http://localhost:3000/admin/accounts'
+                        class=`${sidebarPage === 'accounts' ? 'text-gray-700 bg-gray-100 border-primary dark:text-white dark:bg-gray-700' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-white border-transparent'}`
+                    )
+                        .w-8.h-8.flex.items-center.justify-center
+                            i.ri-article-line.ri-lg
+                        span.ml-3.sidebar-text Account
+            li.w-full
+                .flex.items-center.px-4.py-3.mt-5.mb-10(class="hover:bg-gray-200")
+                    i.ri-settings-3-line.text-xl.text-gray-600
+                    span.ml-3.flex-1.text-base.font-medium.text-gray-800
+                        | Setting
+
+                
+        // ...existing code...

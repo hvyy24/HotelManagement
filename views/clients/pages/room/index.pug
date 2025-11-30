@@ -1,0 +1,210 @@
+extends ../../layouts/default.pug
+include ../../mixins/box-head.pug
+include ../../mixins/pagination.pug
+
+block main
+    // Hero Section
+    section.pt-24.pb-12.bg-gradient-to-b.from-blue-50.to-white
+        .container.mx-auto.px-4
+            .max-w-4xl.mx-auto.text-center.fade-in
+                h1.text-3xl.font-bold.text-gray-900.mb-4(class='md:text-4xl lg:text-5xl')
+                    | Experience a luxury space
+                p.text-lg.text-gray-600.mb-8
+                    | Discover rooms with elegant design and full modern amenities.
+                // Search Box
+                .search-bar.bg-white.p-4.rounded-lg.shadow-lg.mb-8
+                    form#searchForm(action="", method="get")
+                        .flex.justify-between.items-center.mb-4
+                            h3.text-lg.font-semibold.text-gray-800 Find room
+                            button#toggleSearch.w-8.h-8.flex.items-center.justify-center.text-gray-500(class='hover:text-primary')
+                                i.ri-arrow-down-s-line.ri-lg
+                        #searchContent.space-y-4
+                            .grid.grid-cols-1.gap-4(class='md:grid-cols-2 lg:grid-cols-4')
+                                .relative
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1.form-label(for='checkIn') Check-in day
+                                    .relative
+                                            input#checkIn.form-control.w-full.px-4.py-2.border.border-gray-300.rounded.text-sm(type='date', name='checkIn', value=selectedCheckIn || '2025-08-04', class='focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent', min='2025-08-04')
+                                            .absolute.inset-y-0.right-0.flex.items-center.pr-3.pointer-events-none
+                                                i.ri-calendar-line.text-gray-400
+                                .relative
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1.form-label(for='checkOut') Check-out day
+                                    .relative
+                                        input.w-full.px-4.py-2.border.border-gray-300.rounded.text-sm(type='date',name='checkOut', value=selectedCheckOut || '2025-08-08', class='focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent', min='2025-08-04')
+                                        .absolute.inset-y-0.right-0.flex.items-center.pr-3.pointer-events-none
+                                            i.ri-calendar-line.text-gray-400
+                                div
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1.form-label(for='guests') Number of people
+                                    select.form-select.w-full.px-4.py-2.bg-white.border.border-gray-300.rounded.text-sm.text-left.flex.justify-between.items-center(name="guests", id="guests", class='focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent')
+                                        option(value="1" selected=(selectedGuests=='1')) 1 guest
+                                        option(value="2" selected=(selectedGuests=='2')) 2 guests
+                                        option(value="3" selected=(selectedGuests=='3')) 3 guests
+                                        option(value="4" selected=(selectedGuests=='4')) 4 guests
+                                        option(value="5" selected=(selectedGuests=='5')) 5+ guests
+                                div
+                                    label.block.text-sm.font-medium.text-gray-700.mb-1.form-label(for='roomType') Type of room
+                                    select.form-select.w-full.px-4.py-2.bg-white.border.border-gray-300.rounded.text-sm.text-left.flex.justify-between.items-center(name="roomType", id="roomType", class='focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent')
+                                        option(value="" selected=(!selectedRoomType)) All rooms
+                                        option(value="Standard" selected=(selectedRoomType=='Standard')) Standard room
+                                        option(value="Deluxe" selected=(selectedRoomType=='Deluxe')) Deluxe room
+                                        option(value="Suite" selected=(selectedRoomType=='Suite')) Suite room
+                                        option(value="Family" selected=(selectedRoomType=='Family')) Family room
+                            .flex.justify-center
+                                button.bg-primary.text-white.px-8.py-3.whitespace-nowrap.transition-colors(class='!rounded-button hover:bg-blue-600', type="submit")
+                                    i.ri-search-line.mr-2
+                                    | Find room
+    // Room Listing Section
+    section.py-12
+        .container.mx-auto.px-4
+            h2.text-2xl.font-bold.text-gray-900.mb-2.text-center.fade-in(class='md:text-3xl')
+                | Ph&ograve;ng C&#x1EE7;a Ch&uacute;ng T&ocirc;i
+            p.text-gray-600.text-center.mb-10.fade-in
+                | Kh&aacute;m ph&aacute; c&aacute;c l&#x1EF1;a ch&#x1ECD;n ph&ograve;ng sang tr&#x1ECD;ng v&agrave; ti&#x1EC7;n nghi
+            .grid.grid-cols-1.gap-8(class='md:grid-cols-2 lg:grid-cols-3')
+                each item, index in roomTypes
+                    // Room Card 1
+                    .bg-white.rounded-lg.overflow-hidden.shadow-md.transition-shadow.fade-in(class='hover:shadow-lg')
+                        .room-slider.h-64
+                            .slider-images.h-full
+                                img.object-top(src='https://readdy.ai/api/search-image?query=modern%20luxury%20hotel%20room%20with%20king%20size%20bed%2C%20clean%20white%20bedding%2C%20large%20windows%20with%20city%20view%2C%20minimalist%20design%2C%20elegant%20furniture%2C%20warm%20lighting%2C%20high-end%20amenities&width=800&height=600&seq=room1&orientation=landscape', alt='Deluxe room')
+                                img.object-top(src='https://readdy.ai/api/search-image?query=luxury%20hotel%20bathroom%20with%20marble%20countertops%2C%20glass%20shower%2C%20white%20towels%2C%20modern%20fixtures%2C%20clean%20and%20spacious%20design%2C%20elegant%20amenities&width=800&height=600&seq=room1b&orientation=landscape', alt='Deluxe bathroom')
+                                img.object-top(src='https://readdy.ai/api/search-image?query=hotel%20room%20workspace%20with%20desk%2C%20ergonomic%20chair%2C%20laptop%20space%2C%20power%20outlets%2C%20modern%20lamp%2C%20minimalist%20design%2C%20business%20ready&width=800&height=600&seq=room1c&orientation=landscape', alt='Deluxe workplace')
+                            .absolute.bottom-4.right-4.flex.space-x-1
+                                span.w-2.h-2.rounded-full.bg-white.opacity-60.slider-dot.active
+                                span.w-2.h-2.rounded-full.bg-white.opacity-60.slider-dot
+                                span.w-2.h-2.rounded-full.bg-white.opacity-60.slider-dot
+                        .p-6
+                            .flex.justify-between.items-start.mb-2
+                                h3.text-xl.font-bold.text-gray-900 #{item.roomType}
+                                .text-primary.font-semibold
+                                    | #{item.price}$
+                                    span.text-sm.text-gray-500 /Night
+                            .flex.items-center.text-sm.text-gray-500.mb-4
+                                .flex.items-center.mr-4
+                                    i.ri-user-line.mr-1
+                                    |  #{item.capacity} Adults
+                                .flex.items-center.mr-4
+                                    i.ri-hotel-bed-line.mr-1
+                                    |  #{item.bedType}
+                                .flex.items-center
+                                    i.ri-layout-line.mr-1
+                                    |  #{item.area} m2
+                            .flex.flex-wrap.gap-2.mb-4
+                                span.text-xs.bg-blue-50.text-blue-700.px-2.py-1.rounded-full Free WiFi
+                                span.text-xs.bg-blue-50.text-blue-700.px-2.py-1.rounded-full AC
+                                span.text-xs.bg-blue-50.text-blue-700.px-2.py-1.rounded-full Minibar
+                                span.text-xs.bg-blue-50.text-blue-700.px-2.py-1.rounded-full TV 4K
+                            .flex.space-x-3
+                                button.flex-1.bg-white.border.border-primary.text-primary.px-4.py-2.whitespace-nowrap.transition-colors.view-details(class='!rounded-button hover:bg-blue-50', data-room='deluxe')
+                                    | Details
+                                button.flex-1.bg-primary.text-white.px-4.py-2.whitespace-nowrap.transition-colors(class='!rounded-button hover:bg-blue-600')
+                                    | Book room
+            // Pagination
+            +pagination(objectPagination)   
+    // Features Section
+    section.py-12.bg-gray-50
+        .container.mx-auto.px-4
+            h2.text-2xl.font-bold.text-gray-900.mb-2.text-center.fade-in(class='md:text-3xl')
+                | Amenities & Services
+            p.text-gray-600.text-center.mb-10.fade-in
+                | Experience our premium 5-star services
+            .grid.grid-cols-1.gap-6(class='md:grid-cols-2 lg:grid-cols-4')
+                .bg-white.p-6.rounded-lg.shadow-sm.text-center.fade-in
+                    .w-16.h-16.mx-auto.mb-4.flex.items-center.justify-center.text-primary
+                        i.ri-wifi-line.ri-2x
+                    h3.text-lg.font-semibold.mb-2 High-Speed WiFi
+                    p.text-gray-600
+                        | Complimentary high-speed internet access throughout the hotel
+                .bg-white.p-6.rounded-lg.shadow-sm.text-center.fade-in
+                    .w-16.h-16.mx-auto.mb-4.flex.items-center.justify-center.text-primary
+                        i.ri-restaurant-line.ri-2x
+                    h3.text-lg.font-semibold.mb-2 5-Star Restaurant
+                    p.text-gray-600
+                        | Enjoy world-class cuisine prepared by internationally renowned chefs
+                .bg-white.p-6.rounded-lg.shadow-sm.text-center.fade-in
+                    .w-16.h-16.mx-auto.mb-4.flex.items-center.justify-center.text-primary
+                        i.ri-heart-pulse-line.ri-2x
+                    h3.text-lg.font-semibold.mb-2 Spa & Gym
+                    p.text-gray-600
+                        | Unwind with premium spa services and modern gym facilities
+                .bg-white.p-6.rounded-lg.shadow-sm.text-center.fade-in
+                    .w-16.h-16.mx-auto.mb-4.flex.items-center.justify-center.text-primary
+                        i.ri-24-hours-line.ri-2x
+                    h3.text-lg.font-semibold.mb-2 24/7 Service
+                    p.text-gray-600
+                        | Our professional staff is ready to serve you anytime
+
+    // Testimonials Section
+    section.py-12
+        .container.mx-auto.px-4
+            h2.text-2xl.font-bold.text-gray-900.mb-2.text-center.fade-in(class='md:text-3xl')
+                | What Our Customers Say
+            p.text-gray-600.text-center.mb-10.fade-in
+                | Real experiences from guests who have used our services
+            .grid.grid-cols-1.gap-6(class='md:grid-cols-3')
+                .bg-white.p-6.rounded-lg.shadow-sm.fade-in
+                    .flex.text-yellow-400.mb-3
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-fill
+                    p.text-gray-600.mb-4
+                        | "The room was clean and modern, with great amenities and incredibly friendly staff. 
+                        | I was especially impressed with the room service and the restaurant. 
+                        | Definitely coming back!"
+                    .flex.items-center
+                        .w-10.h-10.bg-blue-100.rounded-full.flex.items-center.justify-center.text-primary.font-semibold.mr-3
+                            | NT
+                        div
+                            h4.font-semibold Nguyễn Thị Minh Trang
+                            p.text-sm.text-gray-500 Hanoi
+                .bg-white.p-6.rounded-lg.shadow-sm.fade-in
+                    .flex.text-yellow-400.mb-3
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-fill
+                    p.text-gray-600.mb-4
+                        | "This is my third time staying at this hotel and each visit is amazing. 
+                        | Great central location, spacious and comfortable Suite room. 
+                        | Especially loved the spa services!"
+                    .flex.items-center
+                        .w-10.h-10.bg-blue-100.rounded-full.flex.items-center.justify-center.text-primary.font-semibold.mr-3
+                            | LV
+                        div
+                            h4.font-semibold Lê Văn Đức
+                            p.text-sm.text-gray-500 Ho Chi Minh City
+                .bg-white.p-6.rounded-lg.shadow-sm.fade-in
+                    .flex.text-yellow-400.mb-3
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-fill
+                        i.ri-star-half-fill
+                    p.text-gray-600.mb-4
+                        | "We had a wonderful family vacation in the Family Room. 
+                        | Our kids loved the play area and the pool. 
+                        | The staff were very attentive and helped us with everything we needed."
+                    .flex.items-center
+                        .w-10.h-10.bg-blue-100.rounded-full.flex.items-center.justify-center.text-primary.font-semibold.mr-3
+                            | PT
+                        div
+                            h4.font-semibold Phạm Thu Hương
+                            p.text-sm.text-gray-500 Da Nang
+
+    // Room Detail Modal
+    #roomDetailModal.fixed.inset-0.z-50.flex.items-center.justify-center.hidden.modal
+        #modalOverlay.absolute.inset-0.bg-black.bg-opacity-50
+        .relative.bg-white.rounded-lg.max-w-4xl.w-full.overflow-y-auto.modal-content(class='max-h-[90vh]')
+            button#closeModal.absolute.top-4.right-4.text-gray-500.z-10.w-8.h-8.flex.items-center.justify-center.bg-white.rounded-full.shadow-md(class='hover:text-gray-700')
+                i.ri-close-line.ri-lg
+            #modalContent
+                // Content will be loaded dynamically
+                .skeleton.h-80.w-full
+                .p-6.space-y-4
+                    .skeleton.h-8(class='w-1/2')
+                    .skeleton.h-4.w-full
+                    .skeleton.h-4.w-full
+                    .skeleton.h-4(class='w-3/4')
+    

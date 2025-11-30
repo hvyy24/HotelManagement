@@ -1,0 +1,684 @@
+extends ../../layouts/default-travel.pug
+block main
+    // Hero Section
+    section.relative.w-full.h-screen.overflow-hidden.pt-16(style="\
+        background-image: url('https://readdy.ai/api/search-image?query=luxury%20resort%20with%20infinity%20pool%20overlooking%20beautiful%20tropical%20beach%20with%20crystal%20clear%20turquoise%20water%2C%20palm%20trees%2C%20and%20mountain%20backdrop%2C%20professional%20photography%2C%20high%20resolution%2C%20cinematic%20lighting%2C%20no%20people&width=1920&height=1080&seq=hero1&orientation=landscape');\
+        background-size: cover;\
+        background-position: center;\
+    ")
+        .absolute.inset-0.hero-overlay
+        .container.mx-auto.px-4.h-full.flex.items-center
+            .w-full.max-w-2xl.relative.z-10
+                h1.text-4xl.font-bold.text-gray-900.mb-6(class='md:text-5xl lg:text-6xl')
+                    | Kh&aacute;m Ph&aacute; Nh&#x1EEF;ng &Dstrok;i&#x1EC3;m &Dstrok;&#x1EBF;n Tuy&#x1EC7;t V&#x1EDD;i C&ugrave;ng Ch&uacute;ng T&ocirc;i
+                p.text-lg.text-gray-700.mb-8(class='md:text-xl')
+                    | Tr&#x1EA3;i nghi&#x1EC7;m d&#x1ECB;ch v&#x1EE5; du l&#x1ECB;ch cao c&#x1EA5;p v&#x1EDB;i nh&#x1EEF;ng tour &dstrok;&#x1B0;&#x1EE3;c thi&#x1EBF;t k&#x1EBF;
+                    | ri&ecirc;ng cho b&#x1EA1;n. Kh&aacute;m ph&aacute; v&#x1EBB; &dstrok;&#x1EB9;p t&#x1EF1; nhi&ecirc;n, v&abreve;n h&oacute;a &dstrok;&#x1ED9;c &dstrok;&aacute;o v&agrave; &#x1EA9;m th&#x1EF1;c
+                    | &dstrok;&#x1EB7;c s&#x1EAF;c.
+                // Search Box
+                .bg-white.p-6.rounded-xl.shadow-xl
+                    .grid.grid-cols-1.gap-4.mb-4(class='md:grid-cols-2')
+                        .relative
+                                label.block.text-sm.font-medium.text-gray-700.mb-1 &Dstrok;i&#x1EC3;m &dstrok;&#x1EBF;n
+                                .relative
+                                    .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                                        i.ri-map-pin-line.text-gray-400
+                                    input.w-full.pl-10.pr-4.py-3.border.border-gray-300.rounded-lg.text-sm(type='text', class='focus:ring-2 focus:ring-primary focus:border-primary', placeholder='Bạn muốn đi đâu?')
+                        .relative
+                            label.block.text-sm.font-medium.text-gray-700.mb-1 Ng&agrave;y kh&#x1EDF;i h&agrave;nh
+                            .relative
+                                .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                                    i.ri-calendar-line.text-gray-400
+                                input.date-picker.w-full.pl-10.pr-4.py-3.border.border-gray-300.rounded-lg.text-sm(type='date', class='focus:ring-2 focus:ring-primary focus:border-primary', placeholder='Chọn ngày')
+                    .grid.grid-cols-1.gap-4.mb-4(class='md:grid-cols-2')
+                        div
+                            label.block.text-sm.font-medium.text-gray-700.mb-1 S&#x1ED1; ng&#x1B0;&#x1EDD;i
+                            .relative
+                                .absolute.inset-y-0.left-0.flex.items-center.pl-3.pointer-events-none.w-10.h-10
+                                    i.ri-user-line.text-gray-400
+                                select.w-full.pl-10.pr-8.py-3.border.border-gray-300.rounded-lg.text-sm.appearance-none.bg-white(class='focus:ring-2 focus:ring-primary focus:border-primary')
+                                    option(value='1') 1 ng&#x1B0;&#x1EDD;i
+                                    option(value='2') 2 ng&#x1B0;&#x1EDD;i
+                                    option(value='3') 3 ng&#x1B0;&#x1EDD;i
+                                    option(value='4') 4 ng&#x1B0;&#x1EDD;i
+                                    option(value='5+') 5+ ng&#x1B0;&#x1EDD;i
+                                .absolute.inset-y-0.right-0.flex.items-center.pr-3.pointer-events-none.w-10.h-10
+                                    i.ri-arrow-down-s-line.text-gray-400
+                        div
+                            label.block.text-sm.font-medium.text-gray-700.mb-1 Kho&#x1EA3;ng gi&aacute;
+                            .px-2
+                                input#priceRange.custom-range(type='range', min='1000000', max='50000000', value='10000000')
+                                .flex.justify-between.text-xs.text-gray-500.mt-1
+                                    span 1tr
+                                    span#priceValue 10tr
+                                    span 50tr
+                    button.w-full.bg-primary.text-white.py-3.font-medium.transition-colors.flex.items-center.justify-center.whitespace-nowrap(class='!rounded-button hover:bg-blue-600')
+                        i.ri-search-line.mr-2
+                        | Tim kiếm tour
+
+    // Featured Tours Section
+    section#tours.py-16.bg-gray-50
+        .container.mx-auto.px-4.scroll-reveal
+            //- Title section
+            .text-center.mb-12.scroll-reveal
+                h2(class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4") Tour Du Lịch Nổi Bật
+                p(class="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto")
+                | Khám phá những tour du lịch được yêu thích nhất với trải nghiệm độc đáo và dịch vụ cao cấp
+
+            //- Wrapper with responsive margin
+            div(class="px-2 sm:px-2 md:px-2 scroll-reveal")
+                .card-group.flex.flex-wrap.justify-center.gap-x-1.gap-y-9
+                    //- 1
+                    .card.relative(data-id="1" class="w-full sm:w-[280px] md:w-[300px] h-[450px] md:h-[500px] rounded-xl overflow-hidden transition-transform duration-500 cursor-pointer group mx-auto")
+                        img(class="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-110 bg-cover", src="https://images.unsplash.com/photo-1603378995290-8d4ce0495ddd?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGZyYW5jZXxlbnwwfHwwfHx8MA%3D%3D")
+                        .absolute(class="bottom-0 w-full h-[75%] bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300")
+                        .absolute(class="bottom-[-50%] p-4 opacity-0 group-hover:bottom-0 group-hover:opacity-100 transition-all duration-700 text-white")
+                            .overflow-hidden.h-64
+                                .flex.justify-between.items-start.mb-2
+                                    h3(class="text-base sm:text-lg md:text-xl font-bold text-white") Khám Phá Nước Pháp Lãng Mạn
+                                .flex.items-center
+                                    i(class="ri-star-fill text-yellow-400")
+                                    span(class="ml-1 text-xs sm:text-sm md:text-base text-white font-medium") 4.7
+                                p(class="text-sm sm:text-base md:text-lg text-white mb-4")
+                                    | Tour 3 ngày 2 đêm khám phá vẻ đẹp miền Tây sông nước với chợ nổi, vườn trái cây
+                                .flex.justify-between.items-center
+                                    div
+                                        span(class="text-xs line-through") 5.500.000₫
+                                        p(class="text-lg sm:text-xl font-bold text-primary") 4.400.000₫
+                                        span(class="text-xs") / người
+                                    button(class="bg-[#490ccc] text-white font-bold rounded-lg px-3 py-2 mt-2 view-tour-btn", data-tour-id="1") View more
+                    //- 2   
+                    .card.relative(data-id="2" class="w-full sm:w-[280px] md:w-[300px] h-[450px] md:h-[500px] rounded-xl overflow-hidden transition-transform duration-500 cursor-pointer group mx-auto")
+                        img(class="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-110 bg-cover", src="https://images.unsplash.com/photo-1529619768328-e37af76c6fe5?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzJ8fG5ldyUyMHlvcmt8ZW58MHx8MHx8fDA%3D")
+                        .absolute(class="bottom-0 w-full h-[75%] bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300")
+                        .absolute(class="bottom-[-50%] p-4 opacity-0 group-hover:bottom-0 group-hover:opacity-100 transition-all duration-700 text-white")
+                            .overflow-hidden.h-64
+                                .flex.justify-between.items-start.mb-2
+                                    h3(class="text-base sm:text-lg md:text-xl font-bold text-white") Khám Phá Thành Phố New York
+                                .flex.items-center
+                                    i(class="ri-star-fill text-yellow-400")
+                                    span(class="ml-1 text-xs sm:text-sm md:text-base text-white font-medium") 4.7
+                                p(class="text-sm sm:text-base md:text-lg text-white mb-4")
+                                    | Tour 3 ngày 2 đêm khám phá vẻ đẹp miền Tây sông nước với chợ nổi, vườn trái cây
+                                .flex.justify-between.items-center
+                                    div
+                                        span(class="text-xs line-through") 5.500.000₫
+                                        p(class="text-lg sm:text-xl font-bold text-primary") 4.400.000₫
+                                        span(class="text-xs") / người
+                                    button(class="bg-[#490ccc] text-white font-bold rounded-lg px-3 py-2 mt-2 view-tour-btn", data-tour-id="1") View more
+                    //- 3 
+                    .card.relative(data-id="3" class="w-full sm:w-[280px] md:w-[300px] h-[450px] md:h-[500px] rounded-xl overflow-hidden transition-transform duration-500 cursor-pointer group mx-auto")
+                        img(class="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-110 bg-cover", src="https://images.unsplash.com/photo-1601823984263-b87b59798b70?w=900&auto=format&fit=crop&q=60")
+                        .absolute(class="bottom-0 w-full h-[75%] bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300")
+                        .absolute(class="bottom-[-50%] p-4 opacity-0 group-hover:bottom-0 group-hover:opacity-100 transition-all duration-700 text-white")
+                            .overflow-hidden.h-64
+                                .flex.justify-between.items-start.mb-2
+                                    h3(class="text-base sm:text-lg md:text-xl font-bold text-white") Khám Phá Japan
+                                .flex.items-center
+                                    i(class="ri-star-fill text-yellow-400")
+                                    span(class="ml-1 text-xs sm:text-sm md:text-base text-white font-medium") 4.7
+                                p(class="text-sm sm:text-base md:text-lg text-white mb-4")
+                                    | Tour 3 ngày 2 đêm khám phá vẻ đẹp miền Tây sông nước với chợ nổi, vườn trái cây
+                                .flex.justify-between.items-center
+                                    div
+                                        span(class="text-xs line-through") 5.500.000₫
+                                        p(class="text-lg sm:text-xl font-bold text-primary") 4.400.000₫
+                                        span(class="text-xs") / người
+                                    button(class="bg-[#490ccc] text-white font-bold rounded-lg px-3 py-2 mt-2 view-tour-btn", data-tour-id="1") View more
+                    //- 4 
+                    .card.relative(data-id="4" class="w-full sm:w-[280px] md:w-[300px] h-[450px] md:h-[500px] rounded-xl overflow-hidden transition-transform duration-500 cursor-pointer group mx-auto")
+                        img(class="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-110 bg-cover", src="https://plus.unsplash.com/premium_photo-1661886333708-877148b43ae1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8SCVDMyVBMG4lMjBRdSVFMSVCQiU5MWN8ZW58MHx8MHx8fDA%3D")
+                        .absolute(class="bottom-0 w-full h-[75%] bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300")
+                        .absolute(class="bottom-[-50%] p-4 opacity-0 group-hover:bottom-0 group-hover:opacity-100 transition-all duration-700 text-white")
+                            .overflow-hidden.h-64
+                                .flex.justify-between.items-start.mb-2
+                                    h3(class="text-base sm:text-lg md:text-xl font-bold text-white") Khám Phá Xứ Sở Kim Chi
+                                .flex.items-center
+                                    i(class="ri-star-fill text-yellow-400")
+                                    span(class="ml-1 text-xs sm:text-sm md:text-base text-white font-medium") 4.7
+                                p(class="text-sm sm:text-base md:text-lg text-white mb-4")
+                                    | Tour 3 ngày 2 đêm khám phá vẻ đẹp miền Tây sông nước với chợ nổi, vườn trái cây
+                                .flex.justify-between.items-center
+                                    div
+                                        span(class="text-xs line-through") 5.500.000₫
+                                        p(class="text-lg sm:text-xl font-bold text-primary") 4.400.000₫
+                                        span(class="text-xs") / người
+                                    button(class="bg-[#490ccc] text-white font-bold rounded-lg px-3 py-2 mt-2 view-tour-btn", data-tour-id="1") View more
+                //- Button xem thêm
+                .text-center.mt-12
+                    button(class="bg-white text-primary border border-primary px-6 py-3 font-medium transition-colors rounded-xl hover:bg-blue-50 whitespace-nowrap")
+                        | Xem thêm tour
+
+    // Testimonials Section
+    section#testimonials.py-16.bg-white
+        .container.mx-auto.px-4
+            .text-center.mb-12.scroll-reveal
+                h2.text-3xl.font-bold.text-gray-900.mb-4(class='md:text-4xl')
+                    | Kh&aacute;ch H&agrave;ng N&oacute;i G&igrave; V&#x1EC1; Ch&uacute;ng T&ocirc;i
+                p.text-lg.text-gray-600.max-w-3xl.mx-auto
+                    | Nh&#x1EEF;ng tr&#x1EA3;i nghi&#x1EC7;m v&agrave; c&#x1EA3;m nh&#x1EAD;n th&#x1EF1;c t&#x1EBF; t&#x1EEB; kh&aacute;ch h&agrave;ng &dstrok;&atilde; s&#x1EED; d&#x1EE5;ng d&#x1ECB;ch
+                    | v&#x1EE5; c&#x1EE7;a ch&uacute;ng t&ocirc;i
+            .relative.max-w-5xl.mx-auto
+                .testimonial-slider.overflow-hidden
+                    .testimonial-wrapper.flex.transition-transform.duration-500(style='transform: translateX(0%)')
+                        // Testimonial 1
+                        .testimonial-slide.w-full.flex-shrink-0.px-4(class='md:w-1/2 lg:w-1/3')
+                            .testimonial-card.bg-white.rounded-xl.p-6.shadow-lg.h-full
+                                .flex.items-center.mb-4
+                                    .w-12.h-12.rounded-full.overflow-hidden.mr-4
+                                        img.w-full.h-full.object-cover(src='https://readdy.ai/api/search-image?query=professional%20headshot%20of%20Vietnamese%20woman%20in%20her%2030s%2C%20smiling%2C%20business%20casual%20attire%2C%20neutral%20background%2C%20high%20quality%20portrait&width=100&height=100&seq=test1&orientation=squarish', alt='Nguyễn Thị Minh Tâm')
+                                    div
+                                        h4.font-bold.text-gray-900
+                                            | Nguy&#x1EC5;n Th&#x1ECB; Minh T&acirc;m
+                                        .flex.text-yellow-400
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                p.text-gray-600.mb-2
+                                    | &quot;Chuy&#x1EBF;n du l&#x1ECB;ch Ph&uacute; Qu&#x1ED1;c v&#x1EEB;a qua th&#x1EAD;t s&#x1EF1; tuy&#x1EC7;t v&#x1EDD;i. D&#x1ECB;ch v&#x1EE5;
+                                    | chuy&ecirc;n nghi&#x1EC7;p, h&#x1B0;&#x1EDB;ng d&#x1EAB;n vi&ecirc;n nhi&#x1EC7;t t&igrave;nh v&agrave; am hi&#x1EC3;u. Kh&aacute;ch
+                                    | s&#x1EA1;n 5 sao v&#x1EDB;i view bi&#x1EC3;n tuy&#x1EC7;t &dstrok;&#x1EB9;p. Ch&#x1EAF;c ch&#x1EAF;n s&#x1EBD; quay l&#x1EA1;i!&quot;
+                                p.text-gray-500.text-sm
+                                    | Tour Kh&aacute;m Ph&aacute; &Dstrok;&#x1EA3;o Ng&#x1ECD;c Ph&uacute; Qu&#x1ED1;c - 06/2025
+                        // Testimonial 2
+                        .testimonial-slide.w-full.flex-shrink-0.px-4(class='md:w-1/2 lg:w-1/3')
+                            .testimonial-card.bg-white.rounded-xl.p-6.shadow-lg.h-full
+                                .flex.items-center.mb-4
+                                    .w-12.h-12.rounded-full.overflow-hidden.mr-4
+                                        img.w-full.h-full.object-cover(src='https://readdy.ai/api/search-image?query=professional%20headshot%20of%20Vietnamese%20woman%20in%20her%2030s%2C%20smiling%2C%20business%20casual%20attire%2C%20neutral%20background%2C%20high%20quality%20portrait&width=100&height=100&seq=test1&orientation=squarish', alt='Nguyễn Thị Minh Tâm')
+                                    div
+                                        h4.font-bold.text-gray-900
+                                            | Nguy&#x1EC5;n Th&#x1ECB; Minh T&acirc;m
+                                        .flex.text-yellow-400
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                p.text-gray-600.mb-2
+                                    | &quot;Chuy&#x1EBF;n du l&#x1ECB;ch Ph&uacute; Qu&#x1ED1;c v&#x1EEB;a qua th&#x1EAD;t s&#x1EF1; tuy&#x1EC7;t v&#x1EDD;i. D&#x1ECB;ch v&#x1EE5;
+                                    | chuy&ecirc;n nghi&#x1EC7;p, h&#x1B0;&#x1EDB;ng d&#x1EAB;n vi&ecirc;n nhi&#x1EC7;t t&igrave;nh v&agrave; am hi&#x1EC3;u. Kh&aacute;ch
+                                    | s&#x1EA1;n 5 sao v&#x1EDB;i view bi&#x1EC3;n tuy&#x1EC7;t &dstrok;&#x1EB9;p. Ch&#x1EAF;c ch&#x1EAF;n s&#x1EBD; quay l&#x1EA1;i!&quot;
+                                p.text-gray-500.text-sm
+                                    | Tour Kh&aacute;m Ph&aacute; &Dstrok;&#x1EA3;o Ng&#x1ECD;c Ph&uacute; Qu&#x1ED1;c - 06/2025
+                        // Testimonial 3
+                        .testimonial-slide.w-full.flex-shrink-0.px-4(class='md:w-1/2 lg:w-1/3')
+                            .testimonial-card.bg-white.rounded-xl.p-6.shadow-lg.h-full
+                                .flex.items-center.mb-4
+                                    .w-12.h-12.rounded-full.overflow-hidden.mr-4
+                                        img.w-full.h-full.object-cover(src='https://readdy.ai/api/search-image?query=professional%20headshot%20of%20Vietnamese%20woman%20in%20her%2030s%2C%20smiling%2C%20business%20casual%20attire%2C%20neutral%20background%2C%20high%20quality%20portrait&width=100&height=100&seq=test1&orientation=squarish', alt='Nguyễn Thị Minh Tâm')
+                                    div
+                                        h4.font-bold.text-gray-900
+                                            | Nguy&#x1EC5;n Th&#x1ECB; Minh T&acirc;m
+                                        .flex.text-yellow-400
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                p.text-gray-600.mb-2
+                                    | &quot;Chuy&#x1EBF;n du l&#x1ECB;ch Ph&uacute; Qu&#x1ED1;c v&#x1EEB;a qua th&#x1EAD;t s&#x1EF1; tuy&#x1EC7;t v&#x1EDD;i. D&#x1ECB;ch v&#x1EE5;
+                                    | chuy&ecirc;n nghi&#x1EC7;p, h&#x1B0;&#x1EDB;ng d&#x1EAB;n vi&ecirc;n nhi&#x1EC7;t t&igrave;nh v&agrave; am hi&#x1EC3;u. Kh&aacute;ch
+                                    | s&#x1EA1;n 5 sao v&#x1EDB;i view bi&#x1EC3;n tuy&#x1EC7;t &dstrok;&#x1EB9;p. Ch&#x1EAF;c ch&#x1EAF;n s&#x1EBD; quay l&#x1EA1;i!&quot;
+                                p.text-gray-500.text-sm
+                                    | Tour Kh&aacute;m Ph&aacute; &Dstrok;&#x1EA3;o Ng&#x1ECD;c Ph&uacute; Qu&#x1ED1;c - 06/2025
+                        // Testimonial 4
+                        .testimonial-slide.w-full.flex-shrink-0.px-4(class='md:w-1/2 lg:w-1/3')
+                            .testimonial-card.bg-white.rounded-xl.p-6.shadow-lg.h-full
+                                .flex.items-center.mb-4
+                                    .w-12.h-12.rounded-full.overflow-hidden.mr-4
+                                        img.w-full.h-full.object-cover(src='https://readdy.ai/api/search-image?query=professional%20headshot%20of%20Vietnamese%20woman%20in%20her%2030s%2C%20smiling%2C%20business%20casual%20attire%2C%20neutral%20background%2C%20high%20quality%20portrait&width=100&height=100&seq=test1&orientation=squarish', alt='Nguyễn Thị Minh Tâm')
+                                    div
+                                        h4.font-bold.text-gray-900
+                                            | Nguy&#x1EC5;n Th&#x1ECB; Minh T&acirc;m
+                                        .flex.text-yellow-400
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                p.text-gray-600.mb-2
+                                    | &quot;Chuy&#x1EBF;n du l&#x1ECB;ch Ph&uacute; Qu&#x1ED1;c v&#x1EEB;a qua th&#x1EAD;t s&#x1EF1; tuy&#x1EC7;t v&#x1EDD;i. D&#x1ECB;ch v&#x1EE5;
+                                    | chuy&ecirc;n nghi&#x1EC7;p, h&#x1B0;&#x1EDB;ng d&#x1EAB;n vi&ecirc;n nhi&#x1EC7;t t&igrave;nh v&agrave; am hi&#x1EC3;u. Kh&aacute;ch
+                                    | s&#x1EA1;n 5 sao v&#x1EDB;i view bi&#x1EC3;n tuy&#x1EC7;t &dstrok;&#x1EB9;p. Ch&#x1EAF;c ch&#x1EAF;n s&#x1EBD; quay l&#x1EA1;i!&quot;
+                                p.text-gray-500.text-sm
+                                    | Tour Kh&aacute;m Ph&aacute; &Dstrok;&#x1EA3;o Ng&#x1ECD;c Ph&uacute; Qu&#x1ED1;c - 06/2025
+                        // Testimonial 5
+                        .testimonial-slide.w-full.flex-shrink-0.px-4(class='md:w-1/2 lg:w-1/3')
+                            .testimonial-card.bg-white.rounded-xl.p-6.shadow-lg.h-full
+                                .flex.items-center.mb-4
+                                    .w-12.h-12.rounded-full.overflow-hidden.mr-4
+                                        img.w-full.h-full.object-cover(src='https://readdy.ai/api/search-image?query=professional%20headshot%20of%20Vietnamese%20woman%20in%20her%2030s%2C%20smiling%2C%20business%20casual%20attire%2C%20neutral%20background%2C%20high%20quality%20portrait&width=100&height=100&seq=test1&orientation=squarish', alt='Nguyễn Thị Minh Tâm')
+                                    div
+                                        h4.font-bold.text-gray-900
+                                            | Nguy&#x1EC5;n Th&#x1ECB; Minh T&acirc;m
+                                        .flex.text-yellow-400
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                p.text-gray-600.mb-2
+                                    | &quot;Chuy&#x1EBF;n du l&#x1ECB;ch Ph&uacute; Qu&#x1ED1;c v&#x1EEB;a qua th&#x1EAD;t s&#x1EF1; tuy&#x1EC7;t v&#x1EDD;i. D&#x1ECB;ch v&#x1EE5;
+                                    | chuy&ecirc;n nghi&#x1EC7;p, h&#x1B0;&#x1EDB;ng d&#x1EAB;n vi&ecirc;n nhi&#x1EC7;t t&igrave;nh v&agrave; am hi&#x1EC3;u. Kh&aacute;ch
+                                    | s&#x1EA1;n 5 sao v&#x1EDB;i view bi&#x1EC3;n tuy&#x1EC7;t &dstrok;&#x1EB9;p. Ch&#x1EAF;c ch&#x1EAF;n s&#x1EBD; quay l&#x1EA1;i!&quot;
+                                p.text-gray-500.text-sm
+                                    | Tour Kh&aacute;m Ph&aacute; &Dstrok;&#x1EA3;o Ng&#x1ECD;c Ph&uacute; Qu&#x1ED1;c - 06/2025
+                        // Testimonial 6
+                        .testimonial-slide.w-full.flex-shrink-0.px-4(class='md:w-1/2 lg:w-1/3')
+                            .testimonial-card.bg-white.rounded-xl.p-6.shadow-lg.h-full
+                                .flex.items-center.mb-4
+                                    .w-12.h-12.rounded-full.overflow-hidden.mr-4
+                                        img.w-full.h-full.object-cover(src='https://readdy.ai/api/search-image?query=professional%20headshot%20of%20Vietnamese%20woman%20in%20her%2030s%2C%20smiling%2C%20business%20casual%20attire%2C%20neutral%20background%2C%20high%20quality%20portrait&width=100&height=100&seq=test1&orientation=squarish', alt='Nguyễn Thị Minh Tâm')
+                                    div
+                                        h4.font-bold.text-gray-900
+                                            | Nguy&#x1EC5;n Th&#x1ECB; Minh T&acirc;m
+                                        .flex.text-yellow-400
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                            i.ri-star-fill
+                                p.text-gray-600.mb-2
+                                    | &quot;Chuy&#x1EBF;n du l&#x1ECB;ch Ph&uacute; Qu&#x1ED1;c v&#x1EEB;a qua th&#x1EAD;t s&#x1EF1; tuy&#x1EC7;t v&#x1EDD;i. D&#x1ECB;ch v&#x1EE5;
+                                    | chuy&ecirc;n nghi&#x1EC7;p, h&#x1B0;&#x1EDB;ng d&#x1EAB;n vi&ecirc;n nhi&#x1EC7;t t&igrave;nh v&agrave; am hi&#x1EC3;u. Kh&aacute;ch
+                                    | s&#x1EA1;n 5 sao v&#x1EDB;i view bi&#x1EC3;n tuy&#x1EC7;t &dstrok;&#x1EB9;p. Ch&#x1EAF;c ch&#x1EAF;n s&#x1EBD; quay l&#x1EA1;i!&quot;
+                                p.text-gray-500.text-sm
+                                    | Tour Kh&aacute;m Ph&aacute; &Dstrok;&#x1EA3;o Ng&#x1ECD;c Ph&uacute; Qu&#x1ED1;c - 06/2025
+                // button chuyển comment
+                button.testimonial-prev.absolute.-left-4.transform.w-10.h-10.bg-white.rounded-full.shadow-lg.flex.items-center.justify-center.text-gray-700.transition-colors.z-10(class='top-1/2 -translate-y-1/2 hover:text-primary')
+                    i.ri-arrow-left-s-line.ri-lg
+                button.testimonial-next.absolute.-right-4.transform.w-10.h-10.bg-white.rounded-full.shadow-lg.flex.items-center.justify-center.text-gray-700.transition-colors.z-10(class='top-1/2 -translate-y-1/2 hover:text-primary')
+                    i.ri-arrow-right-s-line.ri-lg
+                .flex.justify-center.mt-8
+                    .testimonial-dots.flex.space-x-2
+                        button.testimonial-dot.w-3.h-3.rounded-full.bg-primary.opacity-100
+                        button.testimonial-dot.w-3.h-3.rounded-full.bg-gray-300.opacity-50
+                        button.testimonial-dot.w-3.h-3.rounded-full.bg-gray-300.opacity-50
+                        button.testimonial-dot.w-3.h-3.rounded-full.bg-gray-300.opacity-50  
+
+    // Newsletter Section
+    section.py-16.bg-gray-50
+        .container.mx-auto.px-4
+            .max-w-4xl.mx-auto.bg-white.rounded-2xl.shadow-lg.overflow-hidden.scroll-reveal
+                .flex.flex-col(class='md:flex-row')
+                    .p-8(class='md:w-1/2 md:p-12')
+                        h2.text-3xl.font-bold.text-gray-900.mb-4
+                            | &Dstrok;&abreve;ng K&yacute; Nh&#x1EAD;n Th&ocirc;ng Tin
+                        p.text-gray-600.mb-6
+                            | Nh&#x1EAD;n th&ocirc;ng tin v&#x1EC1; c&aacute;c tour m&#x1EDB;i nh&#x1EA5;t v&agrave; &#x1B0;u &dstrok;&atilde;i &dstrok;&#x1EB7;c bi&#x1EC7;t tr&#x1EF1;c ti&#x1EBF;p
+                            | v&agrave;o h&#x1ED9;p th&#x1B0; c&#x1EE7;a b&#x1EA1;n
+                        .space-y-4
+                            div
+                                label.block.text-sm.font-medium.text-gray-700.mb-1 H&#x1ECD; v&agrave; t&ecirc;n
+                                input.w-full.px-4.py-3.border.border-gray-300.rounded-lg(type='text', class='focus:ring-2 focus:ring-primary focus:border-primary', placeholder='Nhập họ và tên của bạn')
+                            div
+                                label.block.text-sm.font-medium.text-gray-700.mb-1 Email
+                                input.w-full.px-4.py-3.border.border-gray-300.rounded-lg(type='email', class='focus:ring-2 focus:ring-primary focus:border-primary', placeholder='Nhập địa chỉ email của bạn')
+                            .flex.items-start
+                                input#newsletter-consent.custom-checkbox(type='checkbox')
+                                label.text-sm.text-gray-600(for='newsletter-consent')
+                                    | T&ocirc;i &dstrok;&#x1ED3;ng &yacute; nh&#x1EAD;n th&ocirc;ng tin khuy&#x1EBF;n m&atilde;i v&agrave; c&#x1EAD;p nh&#x1EAD;t m&#x1EDB;i nh&#x1EA5;t
+                                    | t&#x1EEB; d&#x1ECB;ch v&#x1EE5; du l&#x1ECB;ch
+                            button.w-full.bg-primary.text-white.py-3.font-medium.transition-colors.whitespace-nowrap(class='!rounded-button hover:bg-blue-600')
+                                | &Dstrok;&abreve;ng k&yacute; ngay
+                    .relative(class='md:w-1/2')
+                        img.w-full.h-full.object-cover(src='https://readdy.ai/api/search-image?query=person%20checking%20smartphone%20with%20travel%20app%2C%20vacation%20planning%2C%20modern%20lifestyle%2C%20high%20quality%20professional%20photography%2C%20soft%20lighting%2C%20no%20face%20visible&width=600&height=600&seq=newsletter&orientation=portrait', alt='Newsletter')
+    
+    // Footer
+    footer.bg-gray-900.text-white.pt-16.pb-8
+        .container.mx-auto.px-4
+            .grid.grid-cols-1.gap-8.mb-12(class='md:grid-cols-2 lg:grid-cols-4')
+                div
+                    a.text-3xl.text-white.mb-6.inline-block(href='#', class="font-['Pacifico']") Duc Joey
+                    p.text-gray-400.mb-6
+                        | Ch&uacute;ng t&ocirc;i cung c&#x1EA5;p d&#x1ECB;ch v&#x1EE5; du l&#x1ECB;ch cao c&#x1EA5;p v&#x1EDB;i nh&#x1EEF;ng tr&#x1EA3;i nghi&#x1EC7;m
+                        | &dstrok;&#x1ED9;c &dstrok;&aacute;o v&agrave; kh&oacute; qu&ecirc;n t&#x1EA1;i c&aacute;c &dstrok;i&#x1EC3;m &dstrok;&#x1EBF;n h&agrave;ng &dstrok;&#x1EA7;u Vi&#x1EC7;t Nam.
+                    .flex.space-x-4
+                        a.w-10.h-10.rounded-full.bg-gray-800.flex.items-center.justify-center.transition-colors(href='#', class='hover:bg-primary')
+                            i.ri-facebook-fill
+                        a.w-10.h-10.rounded-full.bg-gray-800.flex.items-center.justify-center.transition-colors(href='#', class='hover:bg-primary')
+                            i.ri-instagram-fill
+                        a.w-10.h-10.rounded-full.bg-gray-800.flex.items-center.justify-center.transition-colors(href='#', class='hover:bg-primary')
+                            i.ri-youtube-fill
+                        a.w-10.h-10.rounded-full.bg-gray-800.flex.items-center.justify-center.transition-colors(href='#', class='hover:bg-primary')
+                            i.ri-tiktok-fill
+                div
+                    h3.text-xl.font-bold.mb-6 Li&ecirc;n k&#x1EBF;t nhanh
+                    ul.space-y-3
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') Trang ch&#x1EE7;
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') Tour du l&#x1ECB;ch
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') Kh&aacute;ch s&#x1EA1;n
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') V&eacute; m&aacute;y bay
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') Combo ti&#x1EBF;t ki&#x1EC7;m
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') V&#x1EC1; ch&uacute;ng t&ocirc;i
+                div
+                    h3.text-xl.font-bold.mb-6 &Dstrok;i&#x1EC3;m &dstrok;&#x1EBF;n ph&#x1ED5; bi&#x1EBF;n
+                    ul.space-y-3
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') Ph&uacute; Qu&#x1ED1;c
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') H&#x1EA1; Long
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') &Dstrok;&agrave; N&#x1EB5;ng - H&#x1ED9;i An
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') Nha Trang
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') Sapa
+                        li
+                            a.text-gray-400.transition-colors(href='#', class='hover:text-white') &Dstrok;&agrave; L&#x1EA1;t
+                div
+                    h3.text-xl.font-bold.mb-6 Li&ecirc;n h&#x1EC7;
+                    ul.space-y-3
+                        li.flex.items-start
+                            i.ri-map-pin-line.mr-3.mt-1
+                            span.text-gray-400 Nguyễn Phước Nguyên, An Khê, Thanh Khê, Đà Nẵng
+                        li.flex.items-center
+                            i.ri-phone-line.mr-3
+                            span.text-gray-400 +84 28 1234 5678
+                        li.flex.items-center
+                            i.ri-mail-line.mr-3
+                            span.text-gray-400 info@tourdulich.vn
+                        li.flex.items-center
+                            i.ri-time-line.mr-3
+                            span.text-gray-400 8:00 - 17:30, Th&#x1EE9; 2 - Th&#x1EE9; 7
+                    .mt-6
+                        h4.font-medium.mb-3 Ph&#x1B0;&#x1A1;ng th&#x1EE9;c thanh to&aacute;n
+                        .flex.flex-wrap.gap-2
+                            i.ri-visa-fill.text-2xl.text-gray-400
+                            i.ri-mastercard-fill.text-2xl.text-gray-400
+                            i.ri-paypal-fill.text-2xl.text-gray-400
+                            i.ri-bank-card-fill.text-2xl.text-gray-400
+                            i.ri-alipay-fill.text-2xl.text-gray-400
+            .border-t.border-gray-800.pt-8
+                .flex.flex-col.justify-between.items-center(class='md:flex-row')
+                    p.text-gray-400.text-sm.mb-4(class='md:mb-0')
+                        | &copy; 2025 Tour Du L&#x1ECB;ch. T&#x1EA5;t c&#x1EA3; c&aacute;c quy&#x1EC1;n &dstrok;&#x1B0;&#x1EE3;c b&#x1EA3;o l&#x1B0;u.
+                    .flex.space-x-6
+                        a.text-gray-400.text-sm.transition-colors(href='#', class='hover:text-white') &Dstrok;i&#x1EC1;u kho&#x1EA3;n d&#x1ECB;ch v&#x1EE5;
+                        a.text-gray-400.text-sm.transition-colors(href='#', class='hover:text-white') Ch&iacute;nh s&aacute;ch b&#x1EA3;o m&#x1EAD;t
+                        a.text-gray-400.text-sm.transition-colors(href='#', class='hover:text-white') Ch&iacute;nh s&aacute;ch ho&agrave;n h&#x1EE7;y
+    
+    // Tour Detail Modal
+    #tourDetailModal.fixed.inset-0.z-50.overflow-y-auto.hidden
+        .fixed.inset-0.bg-black.bg-opacity-50.transition-opacity
+        .relative.min-h-screen.flex.items-center.justify-center.p-4
+            .modal.modal-enter.bg-white.rounded-xl.overflow-hidden.max-w-6xl.w-full.overflow-y-auto(class='max-h-[90vh]')
+                // Modal Close Button
+                button#modalCloseBtn.absolute.top-4.right-4.z-10.w-10.h-10.rounded-full.bg-white.bg-opacity-80.flex.items-center.justify-center.text-gray-700.transition-colors(class='hover:text-primary')
+                    i.ri-close-line.ri-lg
+                // Tour Gallery
+                .relative.h-96
+                    .tour-gallery-slider.h-full
+                        .tour-gallery-wrapper.flex.transition-transform.duration-500.h-full(style='transform: translateX(0%)')
+                            .tour-gallery-slide.w-full.flex-shrink-0
+                                img#modalMainImage.w-full.h-full.object-cover(src='', alt='Tour')
+                            .tour-gallery-slide.w-full.flex-shrink-0
+                                img#modalImage2.w-full.h-full.object-cover(src='', alt='Tour')
+                            .tour-gallery-slide.w-full.flex-shrink-0
+                                img#modalImage3.w-full.h-full.object-cover(src='', alt='Tour')
+                            .tour-gallery-slide.w-full.flex-shrink-0
+                                img#modalImage4.w-full.h-full.object-cover(src='', alt='Tour')
+                    .absolute.bottom-4.transform.flex.space-x-2(class='left-1/2 -translate-x-1/2')
+                        button#galleryDot1.gallery-dot.w-3.h-3.rounded-full.bg-white.opacity-100
+                        button#galleryDot2.gallery-dot.w-3.h-3.rounded-full.bg-white.opacity-50
+                        button#galleryDot3.gallery-dot.w-3.h-3.rounded-full.bg-white.opacity-50
+                        button#galleryDot4.gallery-dot.w-3.h-3.rounded-full.bg-white.opacity-50
+                // Tour Content
+                .p-6(class='md:p-8')
+                    .flex.flex-col.justify-between.items-start.mb-6(class='md:flex-row')
+                        div
+                            h2#modalTourName.text-2xl.font-bold.text-gray-900.mb-2(class='md:text-3xl')
+                            .flex.items-center.text-gray-600.mb-2
+                                i.ri-map-pin-line.mr-1
+                                span#modalTourLocation
+                            .flex.items-center
+                                .flex.text-yellow-400.mr-2
+                                    i.ri-star-fill
+                                    i.ri-star-fill
+                                    i.ri-star-fill
+                                    i.ri-star-fill
+                                    i.ri-star-half-fill
+                                span.text-gray-600 4.8 (128 &dstrok;&aacute;nh gi&aacute;)
+                        .mt-4(class='md:mt-0')
+                            .text-right
+                                span#modalOldPrice.text-gray-500.text-sm.line-through
+                                p#modalPrice.text-2xl.font-bold.text-primary
+                                span.text-gray-500.text-sm / ng&#x1B0;&#x1EDD;i
+                    // Tour Tabs
+                    .border-b.border-gray-200.mb-6
+                        .flex.overflow-x-auto
+                            button.tour-tab-btn.px-6.py-3.font-medium.text-primary.border-b-2.border-primary.whitespace-nowrap(data-tab='overview')
+                                | T&#x1ED5;ng quan
+                            button.tour-tab-btn.px-6.py-3.font-medium.text-gray-500.whitespace-nowrap(class='hover:text-gray-700', data-tab='itinerary')
+                                | L&#x1ECB;ch tr&igrave;nh
+                            button.tour-tab-btn.px-6.py-3.font-medium.text-gray-500.whitespace-nowrap(class='hover:text-gray-700', data-tab='pricing')
+                                | Gi&aacute; &amp; D&#x1ECB;ch v&#x1EE5;
+                            button.tour-tab-btn.px-6.py-3.font-medium.text-gray-500.whitespace-nowrap(class='hover:text-gray-700', data-tab='reviews')
+                                | &Dstrok;&aacute;nh gi&aacute;
+                    // Tab Content
+                    .tour-tab-content
+                        // Overview Tab
+                        #overview.tab-content.active
+                            h3.text-xl.font-bold.text-gray-900.mb-4
+                                | Gi&#x1EDB;i thi&#x1EC7;u tour
+                            p#modalDescription.text-gray-600.mb-6
+                            h3.text-xl.font-bold.text-gray-900.mb-4
+                                | &Dstrok;i&#x1EC3;m nh&#x1EA5;n h&agrave;nh tr&igrave;nh
+                            .grid.grid-cols-1.gap-4.mb-6(class='md:grid-cols-2')
+                                .flex.items-start
+                                    .w-10.h-10.rounded-full.bg-blue-100.flex.items-center.justify-center.mr-3.flex-shrink-0
+                                        i.ri-hotel-line.text-primary
+                                    div
+                                        h4.font-medium.text-gray-900 Kh&aacute;ch s&#x1EA1;n 5 sao
+                                        p.text-gray-600
+                                            | Ngh&#x1EC9; d&#x1B0;&#x1EE1;ng t&#x1EA1;i kh&aacute;ch s&#x1EA1;n 5 sao v&#x1EDB;i &dstrok;&#x1EA7;y &dstrok;&#x1EE7; ti&#x1EC7;n nghi cao
+                                            | c&#x1EA5;p
+                                .flex.items-start
+                                    .w-10.h-10.rounded-full.bg-blue-100.flex.items-center.justify-center.mr-3.flex-shrink-0
+                                        i.ri-restaurant-line.text-primary
+                                    div
+                                        h4.font-medium.text-gray-900 &#x1EA8;m th&#x1EF1;c &dstrok;&#x1EB7;c s&#x1EAF;c
+                                        p.text-gray-600
+                                            | Th&#x1B0;&#x1EDF;ng th&#x1EE9;c c&aacute;c m&oacute;n &abreve;n &dstrok;&#x1EB7;c s&#x1EA3;n &dstrok;&#x1ECB;a ph&#x1B0;&#x1A1;ng v&agrave; qu&#x1ED1;c t&#x1EBF;
+                                .flex.items-start
+                                    .w-10.h-10.rounded-full.bg-blue-100.flex.items-center.justify-center.mr-3.flex-shrink-0
+                                        i.ri-car-line.text-primary
+                                    div
+                                        h4.font-medium.text-gray-900
+                                            | Xe &dstrok;&#x1B0;a &dstrok;&oacute;n ri&ecirc;ng
+                                        p.text-gray-600
+                                            | Xe du l&#x1ECB;ch ch&#x1EA5;t l&#x1B0;&#x1EE3;ng cao &dstrok;&#x1B0;a &dstrok;&oacute;n su&#x1ED1;t h&agrave;nh tr&igrave;nh
+                                .flex.items-start
+                                    .w-10.h-10.rounded-full.bg-blue-100.flex.items-center.justify-center.mr-3.flex-shrink-0
+                                        i.ri-guide-line.text-primary
+                                    div
+                                        h4.font-medium.text-gray-900
+                                            | H&#x1B0;&#x1EDB;ng d&#x1EAB;n vi&ecirc;n chuy&ecirc;n nghi&#x1EC7;p
+                                        p.text-gray-600
+                                            | HDV am hi&#x1EC3;u l&#x1ECB;ch s&#x1EED;, v&abreve;n h&oacute;a &dstrok;&#x1ECB;a ph&#x1B0;&#x1A1;ng
+                            h3.text-xl.font-bold.text-gray-900.mb-4
+                                | Th&ocirc;ng tin kh&#x1EDF;i h&agrave;nh
+                            .grid.grid-cols-1.gap-6.mb-6(class='md:grid-cols-3')
+                                .bg-gray-50.p-4.rounded-lg
+                                    h4.font-medium.text-gray-900.mb-2 Th&#x1EDD;i gian
+                                    p#modalDuration.text-gray-600
+                                .bg-gray-50.p-4.rounded-lg
+                                    h4.font-medium.text-gray-900.mb-2
+                                        | L&#x1ECB;ch kh&#x1EDF;i h&agrave;nh
+                                    p.text-gray-600 Th&#x1EE9; 2, 4, 6 h&agrave;ng tu&#x1EA7;n
+                                .bg-gray-50.p-4.rounded-lg
+                                    h4.font-medium.text-gray-900.mb-2
+                                        | S&#x1ED1; l&#x1B0;&#x1EE3;ng kh&aacute;ch
+                                    p.text-gray-600
+                                        | T&#x1ED1;i thi&#x1EC3;u 2 ng&#x1B0;&#x1EDD;i, t&#x1ED1;i &dstrok;a 20 ng&#x1B0;&#x1EDD;i
+                    // Itinerary Tab
+                    #itinerary.tab-content
+                        #modalItinerary.space-y-8
+                        // Itinerary content will be dynamically added here
+                    // Pricing Tab
+                    #pricing.tab-content
+                        h3.text-xl.font-bold.text-gray-900.mb-4
+                            | B&#x1EA3;ng gi&aacute; tour
+                        .overflow-x-auto.mb-6
+                            table.w-full.min-w-full.border-collapse
+                                thead
+                                    tr.bg-gray-50
+                                        th.py-3.px-4.text-left.font-medium.text-gray-700.border.border-gray-200
+                                            | Lo&#x1EA1;i kh&aacute;ch
+                                        th.py-3.px-4.text-left.font-medium.text-gray-700.border.border-gray-200
+                                            | Gi&aacute; g&#x1ED1;c
+                                        th.py-3.px-4.text-left.font-medium.text-gray-700.border.border-gray-200
+                                            | Gi&aacute; khuy&#x1EBF;n m&atilde;i
+                                tbody
+                                    tr
+                                        td.py-3.px-4.border.border-gray-200
+                                            | Ng&#x1B0;&#x1EDD;i l&#x1EDB;n
+                                        td#modalAdultOldPrice.py-3.px-4.border.border-gray-200.line-through.text-gray-500
+                                        td#modalAdultPrice.py-3.px-4.border.border-gray-200.font-medium.text-primary
+                                    tr
+                                        td.py-3.px-4.border.border-gray-200
+                                            | Tr&#x1EBB; em (6-11 tu&#x1ED5;i)
+                                        td#modalChildOldPrice.py-3.px-4.border.border-gray-200.line-through.text-gray-500
+                                        td#modalChildPrice.py-3.px-4.border.border-gray-200.font-medium.text-primary
+                                    tr
+                                        td.py-3.px-4.border.border-gray-200
+                                            | Tr&#x1EBB; em (2-5 tu&#x1ED5;i)
+                                        td#modalInfantOldPrice.py-3.px-4.border.border-gray-200.line-through.text-gray-500
+                                        td#modalInfantPrice.py-3.px-4.border.border-gray-200.font-medium.text-primary
+                        .grid.grid-cols-1.gap-8.mb-6(class='md:grid-cols-2')
+                            div
+                                h3.text-xl.font-bold.text-gray-900.mb-4
+                                    | D&#x1ECB;ch v&#x1EE5; bao g&#x1ED3;m
+                                ul.space-y-2
+                                    li.flex.items-start
+                                        i.ri-check-line.text-green-500.mr-2.mt-1
+                                        span.text-gray-600 V&eacute; m&aacute;y bay kh&#x1EE9; h&#x1ED3;i (n&#x1EBF;u c&oacute;)
+                                    li.flex.items-start
+                                        i.ri-check-line.text-green-500.mr-2.mt-1
+                                        span.text-gray-600 Kh&aacute;ch s&#x1EA1;n 5 sao (ph&ograve;ng 2 ng&#x1B0;&#x1EDD;i)
+                                    li.flex.items-start
+                                        i.ri-check-line.text-green-500.mr-2.mt-1
+                                        span.text-gray-600 C&aacute;c b&#x1EEF;a &abreve;n theo ch&#x1B0;&#x1A1;ng tr&igrave;nh
+                                    li.flex.items-start
+                                        i.ri-check-line.text-green-500.mr-2.mt-1
+                                        span.text-gray-600 Xe &dstrok;&#x1B0;a &dstrok;&oacute;n theo ch&#x1B0;&#x1A1;ng tr&igrave;nh
+                                    li.flex.items-start
+                                        i.ri-check-line.text-green-500.mr-2.mt-1
+                                        span.text-gray-600 H&#x1B0;&#x1EDB;ng d&#x1EAB;n vi&ecirc;n ti&#x1EBF;ng Vi&#x1EC7;t
+                                    li.flex.items-start
+                                        i.ri-check-line.text-green-500.mr-2.mt-1
+                                        span.text-gray-600 V&eacute; tham quan theo ch&#x1B0;&#x1A1;ng tr&igrave;nh
+                                    li.flex.items-start
+                                        i.ri-check-line.text-green-500.mr-2.mt-1
+                                        span.text-gray-600 B&#x1EA3;o hi&#x1EC3;m du l&#x1ECB;ch
+                            div
+                                h3.text-xl.font-bold.text-gray-900.mb-4
+                                    | D&#x1ECB;ch v&#x1EE5; kh&ocirc;ng bao g&#x1ED3;m
+                                ul.space-y-2
+                                    li.flex.items-start
+                                        i.ri-close-line.text-red-500.mr-2.mt-1
+                                        span.text-gray-600 &Dstrok;&#x1ED3; u&#x1ED1;ng trong c&aacute;c b&#x1EEF;a &abreve;n
+                                    li.flex.items-start
+                                        i.ri-close-line.text-red-500.mr-2.mt-1
+                                        span.text-gray-600 Chi ph&iacute; c&aacute; nh&acirc;n &amp; mua s&#x1EAF;m
+                                    li.flex.items-start
+                                        i.ri-close-line.text-red-500.mr-2.mt-1
+                                        span.text-gray-600 Ph&#x1EE5; thu ph&ograve;ng &dstrok;&#x1A1;n
+                                    li.flex.items-start
+                                        i.ri-close-line.text-red-500.mr-2.mt-1
+                                        span.text-gray-600 Ti&#x1EC1;n tip cho HDV v&agrave; l&aacute;i xe
+                                    li.flex.items-start
+                                        i.ri-close-line.text-red-500.mr-2.mt-1
+                                        span.text-gray-600 C&aacute;c d&#x1ECB;ch v&#x1EE5; kh&ocirc;ng &dstrok;&#x1EC1; c&#x1EAD;p trong ch&#x1B0;&#x1A1;ng tr&igrave;nh
+                        h3.text-xl.font-bold.text-gray-900.mb-4
+                            | Ch&iacute;nh s&aacute;ch h&#x1EE7;y tour
+                        ul.space-y-2.mb-6
+                            li.flex.items-start
+                                i.ri-information-line.text-blue-500.mr-2.mt-1
+                                span.text-gray-600 H&#x1EE7;y tr&#x1B0;&#x1EDB;c 30 ng&agrave;y: Ho&agrave;n 100% ti&#x1EC1;n c&#x1ECD;c
+                            li.flex.items-start
+                                i.ri-information-line.text-blue-500.mr-2.mt-1
+                                span.text-gray-600 H&#x1EE7;y tr&#x1B0;&#x1EDB;c 15-29 ng&agrave;y: Ph&iacute; h&#x1EE7;y 50% t&#x1ED5;ng gi&aacute; tr&#x1ECB; tour
+                            li.flex.items-start
+                                i.ri-information-line.text-blue-500.mr-2.mt-1
+                                span.text-gray-600 H&#x1EE7;y tr&#x1B0;&#x1EDB;c 7-14 ng&agrave;y: Ph&iacute; h&#x1EE7;y 70% t&#x1ED5;ng gi&aacute; tr&#x1ECB; tour
+                            li.flex.items-start
+                                i.ri-information-line.text-blue-500.mr-2.mt-1
+                                span.text-gray-600
+                                    | H&#x1EE7;y tr&#x1B0;&#x1EDB;c d&#x1B0;&#x1EDB;i 7 ng&agrave;y: Ph&iacute; h&#x1EE7;y 100% t&#x1ED5;ng gi&aacute; tr&#x1ECB;
+                                    | tour
+                    // Reviews Tab
+                    #reviews.tab-content
+                        .flex.flex-col.gap-8(class='md:flex-row')
+                            div(class='md:w-1/3')
+                                .bg-gray-50.p-6.rounded-lg
+                                    h3.text-xl.font-bold.text-gray-900.mb-4
+                                        | &Dstrok;&aacute;nh gi&aacute; t&#x1ED5;ng quan
+                                    .flex.items-center.mb-4
+                                        .text-4xl.font-bold.text-gray-900.mr-4
+                                            | 4.8
+                                        div
+                                            .flex.text-yellow-400.mb-1
+                                                i.ri-star-fill
+                                                i.ri-star-fill
+                                                i.ri-star-fill
+                                                i.ri-star-fill
+                                                i.ri-star-half-fill
+                                            p.text-gray-600 128 &dstrok;&aacute;nh gi&aacute;
+                                .space-y-2
+                                    .flex.items-center
+                                        span.text-sm.text-gray-600.w-24 5 sao
+                                        .flex-1.h-2.bg-gray-200.rounded-full.mx-2
+                                            .h-2.bg-yellow-400.rounded-full(style='width: 85%')
+                                        span.text-sm.text-gray-600.w-12 85%
+                                    .flex.items-center
+                                        span.text-sm.text-gray-600.w-24 4 sao
+                                        .flex-1.h-2.bg-gray-200.rounded-full.mx-2
+                                            .h-2.bg-yellow-400.rounded-full(style='width: 10%')
+                                        span.text-sm.text-gray-600.w-12 10%
+                                    .flex.items-center
+                                        span.text-sm.text-gray-600.w-24 3 sao
+                                        .flex-1.h-2.bg-gray-200.rounded-full.mx-2
+                                            .h-2.bg-yellow-400.rounded-full(style='width: 5%')
+                                        span.text-sm.text-gray-600.w-12 5%
+                                    .flex.items-center
+                                        span.text-sm.text-gray-600.w-24 2 sao
+                                        .flex-1.h-2.bg-gray-200.rounded-full.mx-2
+                                            .h-2.bg-yellow-400.rounded-full(style='width: 0%')
+                                        span.text-sm.text-gray-600.w-12 0%
+                                    .flex.items-center
+                                        span.text-sm.text-gray-600.w-24 1 sao
+                                        .flex-1.h-2.bg-gray-200.rounded-full.mx-2
+                                            .h-2.bg-yellow-400.rounded-full(style='width: 0%')
+                                        span.text-sm.text-gray-600.w-12 0%
+                            div(class='md:w-2/3')
+                                .flex.justify-between.items-center.mb-6
+                                    h3.text-xl.font-bold.text-gray-900
+                                        | &Dstrok;&aacute;nh gi&aacute; t&#x1EEB; kh&aacute;ch h&agrave;ng
+                                    .flex.items-center
+                                        span.text-gray-600.mr-2 S&#x1EAF;p x&#x1EBF;p theo:
+                                        select.border.border-gray-300.rounded-lg.px-3.py-2.text-sm(class='focus:ring-2 focus:ring-primary focus:border-primary')
+                                            option M&#x1EDB;i nh&#x1EA5;t
+                                            option &Dstrok;&aacute;nh gi&aacute; cao nh&#x1EA5;t
+                                            option &Dstrok;&aacute;nh gi&aacute; th&#x1EA5;p nh&#x1EA5;t
+                                #modalReviews.space-y-6
+                                // Reviews will be dynamically added here
+                                .mt-6.text-center
+                                    button.bg-white.text-primary.border.border-primary.px-6.py-2.font-medium.transition-colors.whitespace-nowrap(class='!rounded-button hover:bg-blue-50')
+                                        | Xem th&ecirc;m &dstrok;&aacute;nh gi&aacute;
+                // Booking Bar
+                .sticky.bottom-0.left-0.w-full.bg-white.border-t.border-gray-200.p-4.flex.justify-between.items-center
+                    div
+                        p#modalBottomPrice.text-xl.font-bold.text-primary
+                        span.text-gray-500.text-sm / ng&#x1B0;&#x1EDD;i
+                    button.bg-primary.text-white.px-6.py-3.font-medium.transition-colors.whitespace-nowrap(class='!rounded-button hover:bg-blue-600')
+                        | &Dstrok;&#x1EB7;t ngay

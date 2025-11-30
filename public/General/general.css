@@ -1,0 +1,194 @@
+#notification-button {
+  cursor: pointer;
+}
+#notification-button:hover {
+  animation: shake 500ms ease-in-out;
+}
+@keyframes shake {
+  0% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 25deg;
+  }
+  50% {
+    rotate: -25deg;
+  }
+  75% {
+    rotate: 25deg;
+  }
+  100% {
+    rotate: -25deg;
+  }
+}
+
+/* show alert - success */
+[show-alert] {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  z-index: 9999;
+  min-width: 260px;
+  max-width: 350px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px 0 rgba(16, 185, 129, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  font-family: inherit;
+  animation: fadeInAlert 0.4s;
+  transition: box-shadow 0.2s;
+}
+@keyframes fadeInAlert {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+[show-alert].alert-hidden {
+  animation: alert-hidden 0.5s both;
+}
+@keyframes alert-hidden {
+  from {
+    right: 32px;
+    opacity: 1;
+  }
+  to {
+    right: -100%;
+    opacity: 0;
+  }
+}
+[show-alert] .alert-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  background: #bbf7d0;
+  border-radius: 50%;
+  margin-right: 14px;
+  font-size: 15px;
+  color: #22c55e;
+}
+[show-alert] .alert-message {
+  color: #166534;
+  font-weight: 500;
+  font-size: 13px;
+  flex: 1;
+  margin-right: 8px;
+}
+[show-alert] [close-alert] {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #22c55e;
+  font-size: 22px;
+  width: 25px;
+  height: 25px;
+  border-radius: 70%;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[show-alert] [close-alert]:hover {
+  background: #bbf7d0;
+  color: white;
+}
+/* End Show Alert - success */
+
+/* Show Alert - Error */
+[show-alert-error] {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  z-index: 9999;
+  min-width: 260px;
+  max-width: 500px;
+  background: #fff1f2;
+  border: 1px solid #f87171;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(244, 63, 94, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  font-family: inherit;
+  animation: fadeInAlert 0.4s;
+  transition: box-shadow 0.2s;
+}
+
+@keyframes fadeInAlert {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[show-alert-error].alert-hidden {
+  animation: alert-hidden 0.5s both;
+}
+
+@keyframes alert-hidden {
+  from {
+    right: 32px;
+    opacity: 1;
+  }
+  to {
+    right: -100%;
+    opacity: 0;
+  }
+}
+
+[show-alert-error] .alert-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #fecaca; /* nền icon */
+  border-radius: 50%;
+  margin-right: 14px;
+  font-size: 16px;
+  color: #dc2626; /* đỏ trung tính */
+}
+
+[show-alert-error] .alert-message {
+  color: #b91c1c; /* đỏ đậm cho text */
+  font-weight: 500;
+  font-size: 14px;
+  flex: 1;
+  margin-right: 8px;
+}
+
+[show-alert-error] [close-alert] {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #dc2626;
+  font-size: 20px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[show-alert-error] [close-alert]:hover {
+  background: #fecaca;
+  color: white;
+}
+/* End Show Alert - Error */

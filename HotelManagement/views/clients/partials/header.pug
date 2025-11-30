@@ -1,0 +1,60 @@
+header.fixed.top-0.left-0.right-0.bg-white.shadow-sm.z-50
+    .container.mx-auto.px-4.py-4.flex.justify-between.items-center
+        a.text-2xl.text-primary(href='#', class="font-['Pacifico']") Duc Joey
+        nav.hidden.items-center.space-x-6(class='md:flex')
+            a.text-gray-800.transition-colors(href='#', class='hover:text-primary') Home page
+            a.text-gray-800.transition-colors(href='#', class='hover:text-primary') Room
+            a.text-gray-800.transition-colors(href='#', class='hover:text-primary') Service 
+            a.text-gray-800.transition-colors(href='/travel', class='hover:text-primary') Travel
+            a.text-gray-800.transition-colors(href='#', class='hover:text-primary') Contact
+        // User Actions
+        .flex.items-center.space-x-4
+            if(user)
+                button#userButton.relative.w-10.h-10.flex.items-center.justify-center.text-gray-600(class='hover:text-primary')
+                    i.ri-user-line.ri-lg 
+                    span.absolute.-top-1.-right-1.bg-red-500.text-white.text-xs.rounded-full.w-5.h-5.flex.items-center.justify-center #{user.fullName}
+                #userDropdown.absolute.top-16.right-20.bg-white.rounded-lg.shadow-lg.w-48.transform.scale-95.opacity-0.pointer-events-none.transition-all.duration-200.z-50
+                    .py-2
+                        a.flex.items-center.px-4.py-2.text-gray-700(href='#', class='hover:bg-gray-50')
+                            i.ri-login-box-line.w-5.h-5.mr-2
+                            | Phone
+                        a.flex.items-center.px-4.py-2.text-gray-700(href='#', class='hover:bg-gray-50')
+                            i.ri-user-add-line.w-5.h-5.mr-2
+                            | Event
+                        a.flex.items-center.px-4.py-2.text-gray-700(href='#', class='hover:bg-gray-50')
+                            i.ri-user-settings-line.w-5.h-5.mr-2
+                            | Promotion
+                        a.flex.items-center.px-4.py-2.text-gray-700(href='#', class='hover:bg-gray-50')
+                            i.ri-file-list-3-line.w-5.h-5.mr-2
+                            | My orders
+                        .border-t.border-gray-100.my-1
+                        a.flex.items-center.px-4.py-2.text-gray-700(href='/user/logout', class='hover:bg-gray-50')
+                            i.ri-logout-box-line.w-5.h-5.mr-2
+                            | Logout
+                button.relative.w-10.h-10.flex.items-center.justify-center.text-gray-600(class='hover:text-primary')
+                    i.ri-shopping-cart-line.ri-lg
+                    span.absolute.-top-1.-right-1.bg-red-500.text-white.text-xs.rounded-full.w-5.h-5.flex.items-center.justify-center 0
+            else
+                button#userButton.w-10.h-10.flex.items-center.justify-center.text-gray-600(class='hover:text-primary')
+                    i.ri-user-line.ri-lg
+                #userDropdown.absolute.top-16.right-20.bg-white.rounded-lg.shadow-lg.w-48.transform.scale-95.opacity-0.pointer-events-none.transition-all.duration-200.z-50
+                    .py-2
+                        a.flex.items-center.px-4.py-2.text-gray-700(href='/user/login', class='hover:bg-gray-50')
+                            i.ri-login-box-line.w-5.h-5.mr-2
+                            | Login
+                        a.flex.items-center.px-4.py-2.text-gray-700(href='/user/register', class='hover:bg-gray-50')
+                            i.ri-user-add-line.w-5.h-5.mr-2
+                            | Register
+            button#mobileMenuBtn.w-10.h-10.flex.items-center.justify-center.text-gray-700(class='md:hidden')
+                i.ri-menu-line.ri-lg
+        
+    // Mobile menu
+    #mobileMenu.hidden.bg-white.border-t.border-gray-100.py-3.px-4(class='md:hidden')
+        nav.flex.flex-col.space-y-3
+            a.text-gray-800.py-2.transition-colors(href='#', class='hover:text-primary') Home page
+            a.text-gray-800.py-2.transition-colors(href='#', class='hover:text-primary') Room
+            a.text-gray-800.py-2.transition-colors(href='#', class='hover:text-primary') Service
+            a.text-gray-800.py-2.transition-colors(href='#', class='hover:text-primary') Introduction
+            a.text-gray-800.py-2.transition-colors(href='#', class='hover:text-primary') Contact
+            button.bg-primary.text-white.px-5.py-2.whitespace-nowrap.transition-colors(class='!rounded-button hover:bg-blue-600')
+                | Book room

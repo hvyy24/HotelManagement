@@ -1,0 +1,63 @@
+extends ../../layouts/default.pug
+include ../../mixins/alert.pug
+include ../../mixins/alert-error.pug
+block main
+    body.bg-gray-50.min-h-screen
+        // Main Content
+        main.w-full.px-6.py-8
+            .max-w-4xl.mx-auto
+                // Profile Header
+                .bg-white.rounded-lg.shadow-sm.border.border-gray-200.p-8.mb-6
+                    .text-center
+                        .relative.inline-block.mb-6
+                            img.w-10.h-10.rounded-full.object-cover(src=user.avatar || "NguyenDacHueDuc.jpg", alt=user.fullName)
+                            .absolute.bottom-2.right-2.w-6.h-6.bg-green-500.border-2.border-white.rounded-full
+                        h1.text-3xl.font-bold.text-gray-900.mb-2 #{user.fullName}
+                        p.text-lg.text-gray-600.mb-4 #{role.title}
+                        .flex.items-center.justify-center.space-x-6.text-sm.text-gray-600
+                            .flex.items-center
+                                .w-4.h-4.flex.items-center.justify-center.mr-2
+                                    i.ri-mail-line
+                                span #{user.email}
+                            .flex.items-center
+                                .w-4.h-4.flex.items-center.justify-center.mr-2
+                                    i.ri-phone-line
+                                span #{user.phone}
+                        .mt-4
+                            span.inline-flex.items-center.px-3.py-1.rounded-full.text-sm.font-medium.bg-green-100.text-green-800
+                                .w-2.h-2.bg-green-500.rounded-full.mr-2
+                                | Active
+            // Information Sections
+            .grid.grid-cols-1.gap-6.mb-8(class='lg:grid-cols-2')
+                // Personal Information
+                .bg-white.rounded-lg.shadow-sm.border.border-gray-200.p-6
+                    h2.text-xl.font-semibold.text-gray-900.mb-4.flex.items-center
+                        .w-5.h-5.flex.items-center.justify-center.mr-3
+                        i.ri-user-line.text-primary
+                        |  Personal Information
+                    .space-y-4
+                        .flex.justify-between.items-center.py-2.border-b.border-gray-100
+                            span.text-gray-600 Full Name
+                            span.font-medium.text-gray-900 #{user.fullName}
+                        .flex.justify-between.items-center.py-2.border-b.border-gray-100
+                            span.text-gray-600 User Name
+                            span.font-medium.text-gray-900 #{user.username}
+                        .flex.justify-between.items-center.py-2.border-b.border-gray-100
+                            span.text-gray-600 Last active
+                            span.font-medium.text-gray-900 8h30 pm - 05/08/25
+                // Contact Information
+                .bg-white.rounded-lg.shadow-sm.border.border-gray-200.p-6
+                    h2.text-xl.font-semibold.text-gray-900.mb-4.flex.items-center
+                        .w-5.h-5.flex.items-center.justify-center.mr-3
+                        i.ri-contacts-line.text-primary
+                        |  Contact Information
+                    .space-y-4
+                        .flex.justify-between.items-center.py-2.border-b.border-gray-100
+                            span.text-gray-600 Email
+                            span.font-medium.text-gray-900 #{user.email}
+                        .flex.justify-between.items-center.py-2.border-b.border-gray-100
+                            span.text-gray-600 Phone
+                            span.font-medium.text-gray-900 #{user.phone}
+                        .flex.justify-between.items-start.py-2.border-b.border-gray-100
+                            span.text-gray-600 Address:
+                            span.font-medium.text-gray-900.text-right #{user.address}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Hiện Đại</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="min-h-screen bg-gray-50 flex items-center justify-center">
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+      <!-- Chatbot Container -->
+      <div
+        id="chatContainer"
+        class="chat-container bg-white rounded-lg w-[400px] h-[600px] mb-4 flex flex-col overflow-hidden scale-enter hidden"
+      >
+        <!-- Chat Header -->
+        <div
+          class="chat-header h-[60px] px-4 flex items-center justify-between"
+        >
+          <div class="flex items-center">
+            <div
+              class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white"
+            >
+              <i class="ri-customer-service-2-line ri-lg"></i>
+            </div>
+            <h3 class="ml-3 font-medium text-gray-800">Duc Joey</h3>
+          </div>
+          <button
+            id="closeChat"
+            class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors"
+          >
+            <i class="ri-close-line ri-lg text-gray-600"></i>
+          </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="messageArea" class="message-area">
+          <!-- Bot welcome message -->
+          <div class="message bot-message">
+            <img
+              src="https://images.unsplash.com/photo-1725798451557-fc60db3eb6a2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2hhdGJvdCUyMGF2YXJ0YXJ8ZW58MHx8MHx8fDA%3D"
+              alt="Bot Avatar"
+              class="w-8 h-8 rounded-full mr-3"
+            />
+            <div class="message-text">
+              Xin chào! Tôi là Joey AI. Tôi có thể giúp gì cho bạn hôm nay?
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area h-[60px] px-4 py-2">
+          <form action="#" class="chat-form">
+            <textarea
+              id="chatInput"
+              type="text"
+              placeholder="Nhập tin nhắn của bạn..."
+              class="chat-input"
+            ></textarea>
+            <!-- btn -->
+            <div class="chat-controls flex">
+              <!-- emoji btn -->
+              <button
+                type="button"
+                class="send-button ml-2 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center !rounded-button whitespace-nowrap"
+              >
+                <i class="ri-emoji-sticker-line"></i>
+              </button>
+              <!-- image btn -->
+              <div class="file-upload-wrapper">
+                <input type="file" accept="images/*" id="file-input" hidden />
+                <button
+                  id="file-upload"
+                  type="button"
+                  class="send-button ml-2 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center !rounded-button whitespace-nowrap"
+                >
+                  <i class="ri-file-image-line"></i>
+                </button>
+              </div>
+              <!-- sendMessage btn -->
+              <button
+                type="submit"
+                id="sendMessage"
+                class="send-button ml-2 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center !rounded-button whitespace-nowrap"
+              >
+                <i class="ri-send-plane-fill"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Toggle Button -->
+      <button
+        id="toggleChat"
+        class="toggle-button w-14 h-14 rounded-full text-white flex items-center justify-center relative overflow-hidden !rounded-button whitespace-nowrap"
+      >
+        <i id="chatIcon" class="ri-chat-ai-fill ri-lg"></i>
+      </button>
+    </div>
+
+    <!-- Script -->
+    <script src="javaScript.js"></script>
+  </body>
+</html>

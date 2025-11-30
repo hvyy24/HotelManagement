@@ -1,0 +1,5 @@
+mixin filter-status(filterStatus)    
+    //- filter\
+    .filter.flex.gap-2.flex-wrap
+        each item in filterStatus
+            button(class=`w-full md:w-auto px-4 py-2 text-sm font-medium rounded-sm shadow-sm ${item.class}` button-status=item.status ) #{item.name}

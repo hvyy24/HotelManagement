@@ -1,0 +1,81 @@
+extends ../../layouts/default.pug
+include ../../mixins/alert.pug
+include ../../mixins/alert-error.pug
+block main
+    if(role.permissions.includes("accounts-category_edit"))
+        +alert-success(5000)
+        +alert-error(10000)
+        body.bg-gray-50.min-h-screen
+            .max-w-6xl.mx-auto.p-6
+                // Header
+                .bg-white.rounded-lg.shadow-sm.p-6.mb-2
+                    .flex.justify-between.items-center
+                        div
+                            h1.text-2xl.font-bold.text-gray-900.mb-2 Edit
+                            p.text-gray-600 Edit the account you chose
+                // form
+                .bg-white.rounded-lg.shadow-sm.p-6
+                    if(roles)
+                        form(
+                            action=`/admin/accounts/edit/${data.id}?_method=PATCH`
+                            method='POST', 
+                            enctype='multipart/form-data',
+                        )
+                            // Basic Information
+                            .space-y-4
+                                h2.text-lg.font-semibold.text-gray-900 Basic information
+                                .grid.gap-4
+                                    div(class="form-group")
+                                        label.block.text-sm.font-medium.text-gray-700.mb-1(for="fullName") Full name
+                                        input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(value=data.fullName type='text', name='fullName' id="fullName", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                    div(class="form-group")
+                                        label.block.text-sm.font-medium.text-gray-700.mb-1(for="address") Address
+                                        input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(value=data.address type='text', name='address' id="address", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+
+                                .grid.gap-4
+                                    div(class="form-group")
+                                        label.block.text-sm.font-medium.text-gray-700.mb-1(for="phone") Phone store
+                                        input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(value=data.phone type='tel', name='phone' id="phone", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                    div(class="form-group")
+                                        label.block.text-sm.font-medium.text-gray-700.mb-1(for="email") Email
+                                        input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(value=data.email type='email', name='email' id="email", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                    // Avatar Upload
+                                    div(class="form-group md:col-span-2")
+                                        label.block.text-sm.font-medium.text-gray-700(for="avatar") Avatar
+                                        input(upload-image-input type='file', id="avatar", name='avatar', accept='image/*', class='form-control-file')
+                                        img(src=value=data.avatar, class="image-preview mt-2 rounded w-24 h-24 object-cover border" upload-image-preview)
+                            // Account Information
+                            .space-y-4.pt-6
+                                h2.text-lg.font-semibold.text-gray-900 Basic Information
+                                .grid.gap-4
+                                    div(class="form-group")
+                                        label.block.text-sm.font-medium.text-gray-700.mb-1(for="user") Account name
+                                        input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(value=data.username type='text', name='username', id="username", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                    div(class="form-group")
+                                        label.block.text-sm.font-medium.text-gray-700.mb-1(for="password") Password
+                                        input.w-full.px-4.py-2.border.border-gray-300.rounded-sm(type='password', name='password', id="password", class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                    div(class="form-group")
+                                        label.block.text-sm.font-medium.text-gray-700.mb-1(for="role_id") Role
+                                        select.w-full.px-4.py-2.border.border-gray-300.rounded-sm(name='role_id', id="role_id", required, class='form-control focus:ring-2 focus:ring-primary focus:border-transparent')
+                                            option(value='', disabled selected) --Choose--
+                                            each item in roles
+                                                option(value=item.id selected=(item.id == data.role_id ? true : false)) #{item.title}
+                                    .flex.items-center.gap-6        
+                                        div.flex.items-center.gap-2(class="form-group form-check form-check-inline")
+                                            input(type="radio", name="status", id="statusActive", value="active", class="form-check-input" checked=(data.status == "active" ? true: false))
+                                            label(for="statusActive", class="form-check-label") Active
+                                        div.flex.items-center.gap-2(class="form-group form-check form-check-inline")
+                                            input(type="radio", name="status", id="statusInactive", value="inactive", class="form-check-input" checked=(data.status == "inactive" ? true: false))
+                                            label(for="statusInactive", class="form-check-label") Inactive
+                                // Form Actions
+                                .flex.justify-start.gap-3.pt-6.border-t.border-gray-200
+                                    a.px-6.py-2.border.border-gray-300.rounded-lg.transition-colors.whitespace-nowrap(href='/admin/accounts', class='hover:bg-gray-50 !rounded-button') Huỷ bỏ
+                                    button.bg-primary.text-white.px-4.py-2.whitespace-nowrap.transition-colors(type='submit', class='!rounded-button hover:bg-green-600')
+                                        | Edit
+                    else
+                        div
+                            p Please create the role
+                            p.my-4
+                                a.px-6.py-2.border.border-red-300.rounded-lg.transition-colors.whitespace-nowrap(href=`/admin/roles/create`) Create the role
+    else 
+        h1 Không truy cập được trang này

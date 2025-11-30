@@ -1,0 +1,420 @@
+extends ../../layouts/default.pug
+include ../../mixins/alert.pug
+include ../../mixins/alert-error.pug
+block main
+    if(role.permissions.includes("permissions-category_view"))
+        +alert-success(5000)
+        +alert-error(5000)
+        body.bg-gray-50.min-h-screen
+            .max-w-6xl.mx-auto.p-6
+                // Header
+                .bg-white.rounded-lg.shadow-sm.p-6.mb-2
+                    .flex.justify-between.items-center
+                        div
+                            h1.text-2xl.font-bold.text-gray-900.mb-2 Permission
+                            p.text-gray-600 Manage the hotel's permission
+                        button.bg-primary.text-white.px-6.py-2.whitespace-nowrap.transition-colors(class='!rounded-button hover:bg-green-600' type='submit' button-submit)
+                            | Update
+                if(records)
+                    div(data-records=records)
+                    // Permissions Table
+                    .bg-white.rounded-lg.shadow-sm.overflow-hidden
+                        .overflow-x-auto
+                            table.w-full(table-permissions)
+                                thead.bg-gray-50.border-b.border-gray-200
+                                    tr
+                                        th.text-left.py-4.px-6.font-semibold.text-gray-900(class='w-2/5') Features
+                                        each item in records
+                                            th.text-center.py-4.px-6.font-semibold.text-gray-900(class='w-1/5')
+                                                .flex.flex-col.items-center.gap-2
+                                                    span #{item.title}
+                                                    button.text-xs.text-primary.whitespace-nowrap(class='hover:text-blue-600 !rounded-button min-w-[90px]') Select all
+                                tbody.divide-y.divide-gray-200
+                                    // Quản lý Phòng
+                                    tr(data-name="id")
+                                        td
+                                        each item in records 
+                                            td(class="text-center hidden")
+                                                input(type="type" value=item.id)
+                                    tr.bg-green-50
+                                        td.py-3.font-semibold.text-gray-900
+                                            .flex.items-center.gap-3
+                                                .w-5.h-5.flex.items-center.justify-center
+                                                i.ri-hotel-bed-line.text-primary
+                                                | Rooms Management
+                                        each item in records
+                                            td.py-3.px-6
+                                    tr(class='hover:bg-gray-50' data-name="rooms-category_view")
+                                        td.py-3.px-6.pl-12.text-gray-700 View rooms
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="rooms-category_create")
+                                        td.py-3.px-6.pl-12.text-gray-700 Add rooms
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="rooms-category_edit")
+                                        td.py-3.px-6.pl-12.text-gray-700 Edit rooms
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="rooms-category_status")
+                                        td.py-3.px-6.pl-12.text-gray-700 Manage room's status
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="rooms-category_delete")
+                                        td.py-3.px-6.pl-12.text-gray-700 Delete rooms
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    // Quản lý Đơn hàng
+                                    tr.bg-green-50(data-name="id")
+                                        td.py-3.font-semibold.text-gray-900
+                                            .flex.items-center.gap-3
+                                                .w-5.h-5.flex.items-center.justify-center
+                                                i.ri-calendar-check-line.text-secondary
+                                                | Booking Management
+                                        each item in records
+                                            td.py-3.px-6
+                                    tr(class='hover:bg-gray-50' data-name="bookings-category_view")
+                                        td.py-3.px-6.pl-12.text-gray-700 View Booking
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="bookings-category_create")
+                                        td.py-3.px-6.pl-12.text-gray-700 Add Booking
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="bookings-category_edit")
+                                        td.py-3.px-6.pl-12.text-gray-700 Edit Booking
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="bookings-category_cancel")
+                                        td.py-3.pl-12.text-gray-700 Cancel Booking
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    // Quản lý nhân sự
+                                    tr.bg-blue-50(data-name="id")
+                                        td.py-3.font-semibold.text-gray-900
+                                            .flex.items-center.gap-3
+                                                .w-5.h-5.flex.items-center.justify-center
+                                                i.ri-team-line.text-blue-500
+                                                | Staff Management
+                                        each item in records
+                                            td.py-3.px-6
+                                    tr(class='hover:bg-gray-50' data-name="staffs-category_view")
+                                        td.py-3.px-6.pl-12.text-gray-700 View staff's list
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="staffs-category_create")
+                                        td.py-3.px-6.pl-12.text-gray-700 Add staff
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="staffs-category_edit")
+                                        td.py-3.px-6.pl-12.text-gray-700 Edit staff
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="staffs-category_delete")
+                                        td.py-3.px-6.pl-12.text-gray-700 Delete staff
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    // Quản lý doanh thu
+                                    tr.bg-blue-50(data-name="id")
+                                        td.py-3.font-semibold.text-gray-900
+                                            .flex.items-center.gap-3
+                                                .w-5.h-5.flex.items-center.justify-center
+                                                i.ri-money-dollar-circle-line.text-blue-500
+                                                | Revenue Management
+                                        each item in records
+                                            td.py-3.px-6
+                                    tr(class='hover:bg-gray-50' data-name="revenues-category_view")
+                                        td.py-3.px-6.pl-12.text-gray-700 View revenue
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="revenues-category_create")
+                                        td.py-3.px-6.pl-12.text-gray-700 Add revenue
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="revenues-category_edit")
+                                        td.py-3.px-6.pl-12.text-gray-700 Edit revenue
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="revenues-category_delete")
+                                        td.py-3.px-6.pl-12.text-gray-700 Delete revenue
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    // Quản lý bài viết
+                                    tr.bg-blue-50(data-name="id")
+                                        td.py-3.font-semibold.text-gray-900
+                                            .flex.items-center.gap-3
+                                                .w-5.h-5.flex.items-center.justify-center
+                                                i.ri-git-repository-line.text-blue-500
+                                                | Post Management
+                                        each item in records
+                                            td.py-3.px-6
+                                    tr(class='hover:bg-gray-50' data-name="posts-category_view")
+                                        td.py-3.px-6.pl-12.text-gray-700 View post
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="posts-category_create")
+                                        td.py-3.px-6.pl-12.text-gray-700 Add post
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="posts-category_edit")
+                                        td.py-3.px-6.pl-12.text-gray-700 Edit post
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="posts-category_delete")
+                                        td.py-3.px-6.pl-12.text-gray-700 Delete post
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    // Quản lý nhóm quyền
+                                    tr.bg-orange-50(data-name="id")
+                                        td.py-3.font-semibold.text-gray-900
+                                            .flex.items-center.gap-3
+                                                .w-5.h-5.flex.items-center.justify-center
+                                                i.ri-ball-pen-line.text-orange-500
+                                                | Role Management
+                                        each item in records
+                                            td.py-3.px-6
+                                    tr(class='hover:bg-gray-50' data-name="roles-category_view")
+                                        td.py-3.px-6.pl-12.text-gray-700 View Role
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="roles-category_create")
+                                        td.py-3.px-6.pl-12.text-gray-700 Add Role
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="roles-category_edit")
+                                        td.py-3.px-6.pl-12.text-gray-700 Edit Role
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="roles-category_delete")
+                                        td.py-3.px-6.pl-12.text-gray-700 Delete Role
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')  
+                                    // Quản lý phân quyền
+                                    tr.bg-orange-50(data-name="id")
+                                        td.py-3.font-semibold.text-gray-900
+                                            .flex.items-center.gap-3
+                                                .w-5.h-5.flex.items-center.justify-center
+                                                i.ri-table-line.text-orange-500
+                                                | Permission Management
+                                        each item in records
+                                            td.py-3.px-6
+                                    tr(class='hover:bg-gray-50' data-name="permissions-category_view")
+                                        td.py-3.px-6.pl-12.text-gray-700 View permission
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="permissions-category_create")
+                                        td.py-3.px-6.pl-12.text-gray-700 Add permission
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="permissions-category_edit")
+                                        td.py-3.px-6.pl-12.text-gray-700 Edit permission
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="permissions-category_delete")
+                                        td.py-3.px-6.pl-12.text-gray-700 Delete permission
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    // Quản lý tài khoản
+                                    tr.bg-orange-50(data-name="id")
+                                        td.py-3.font-semibold.text-gray-900
+                                            .flex.items-center.gap-3
+                                                .w-5.h-5.flex.items-center.justify-center
+                                                i.ri-account-box-line.text-orange-500
+                                                | Account Management
+                                        each item in records
+                                            td.py-3.px-6
+                                    tr(class='hover:bg-gray-50' data-name="accounts-category_view")
+                                        td.py-3.px-6.pl-12.text-gray-700 View permission
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="accounts-category_create")
+                                        td.py-3.px-6.pl-12.text-gray-700 Add permission
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="accounts-category_edit")
+                                        td.py-3.px-6.pl-12.text-gray-700 Edit
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+                                    tr(class='hover:bg-gray-50' data-name="accounts-category_delete")
+                                        td.py-3.px-6.pl-12.text-gray-700 Delete permission
+                                        each item in records
+                                            td.py-3.px-6.text-center
+                                                .flex.justify-center
+                                                    label.relative.inline-flex.items-center.cursor-pointer
+                                                        input.sr-only.peer(type='checkbox')
+                                                        .w-5.h-5.bg-white.border-2.border-gray-300.rounded.flex.items-center.justify-center(class='peer-checked:bg-primary peer-checked:border-primary')
+                                                            i.ri-check-line.text-white.text-xs.opacity-0(class='peer-checked:opacity-100')
+        form(
+            id="form-change-permissions",
+            method='POST',
+            action="/admin/roles/permissions?_method=PATCH",
+        )
+            div(class="form-group")
+                input(
+                    typ="text",
+                    class="form-control hidden",
+                    name="permissions",
+                )
+        script(src="/admin/js/role.js")
+    else 
+        h1 Không được quyền truy cập

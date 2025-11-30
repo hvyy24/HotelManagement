@@ -1,0 +1,85 @@
+// Header
+header.bg-white.shadow-sm.h-16.flex.items-center.justify-between.px-4.sticky.top-0.z-20(class='dark:bg-gray-800')
+  .flex.items-center(class='md:hidden')
+    button#mobile-toggle.w-10.h-10.flex.items-center.justify-center.text-gray-500(class='hover:text-primary dark:text-gray-300 dark:hover:text-white')
+      i.ri-menu-line.ri-lg
+  .flex.items-center.space-x-4.ml-auto
+    // Notifications
+    .relative
+      button#notification-button.w-10.h-10.flex.items-center.justify-center.text-gray-500.relative(class='hover:text-primary dark:text-gray-300 dark:hover:text-white')
+        i.ri-notification-3-line.ri-lg
+        span.absolute.top-1.right-1.bg-red-500.text-white.text-xs.rounded-full.w-5.h-5.flex.items-center.justify-center 5
+      #notification-dropdown.hidden.absolute.right-0.mt-2.w-80.bg-white.rounded-lg.shadow-lg.overflow-hidden.z-50(class='dark:bg-gray-800')
+        .p-4.border-b(class='dark:border-gray-700')
+          h3.text-lg.font-medium.text-gray-800(class='dark:text-white') Notifications
+        .divide-y.divide-gray-200.max-h-96.overflow-y-auto(class='dark:divide-gray-700')
+          .p-4(class='hover:bg-gray-50 dark:hover:bg-gray-700')
+            .flex.items-start
+              .w-8.h-8.rounded-full.bg-blue-100.flex.items-center.justify-center.text-blue-500(class='dark:bg-blue-900/30 dark:text-blue-300')
+                i.ri-calendar-check-line
+              .ml-3.flex-1
+                p.text-sm.font-medium.text-gray-800(class='dark:text-white') New booking
+                p.text-sm.text-gray-600(class='dark:text-gray-300') Customer Trần Thị Mai Anh just booked a Deluxe Room
+                p.text-xs.text-gray-500.mt-1(class='dark:text-gray-400') 5 minutes ago
+              button.text-gray-400(class='hover:text-gray-500 dark:hover:text-gray-300')
+                i.ri-close-line
+          .p-4(class='hover:bg-gray-50 dark:hover:bg-gray-700')
+            .flex.items-start
+              .w-8.h-8.rounded-full.bg-yellow-100.flex.items-center.justify-center.text-yellow-500(class='dark:bg-yellow-900/30 dark:text-yellow-300')
+                i.ri-error-warning-line
+              .ml-3.flex-1
+                p.text-sm.font-medium.text-gray-800(class='dark:text-white') Service alert
+                p.text-sm.text-gray-600(class='dark:text-gray-300') Room 305 requested extra towels
+                p.text-xs.text-gray-500.mt-1(class='dark:text-gray-400') 15 minutes ago
+              button.text-gray-400(class='hover:text-gray-500 dark:hover:text-gray-300')
+                i.ri-close-line
+          .p-4(class='hover:bg-gray-50 dark:hover:bg-gray-700')
+            .flex.items-start
+              .w-8.h-8.rounded-full.bg-green-100.flex.items-center.justify-center.text-green-500(class='dark:bg-green-900/30 dark:text-green-300')
+                i.ri-check-double-line
+              .ml-3.flex-1
+                p.text-sm.font-medium.text-gray-800(class='dark:text-white') Payment successful
+                p.text-sm.text-gray-600(class='dark:text-gray-300') Received payment from Phạm Văn Đức
+                p.text-xs.text-gray-500.mt-1(class='dark:text-gray-400') 30 minutes ago
+              button.text-gray-400(class='hover:text-gray-500 dark:hover:text-gray-300')
+                i.ri-close-line
+          .p-4(class='hover:bg-gray-50 dark:hover:bg-gray-700')
+            .flex.items-start
+              .w-8.h-8.rounded-full.bg-red-100.flex.items-center.justify-center.text-red-500(class='dark:bg-red-900/30 dark:text-red-300')
+                i.ri-close-circle-line
+              .ml-3.flex-1
+                p.text-sm.font-medium.text-gray-800(class='dark:text-white') Booking canceled
+                p.text-sm.text-gray-600(class='dark:text-gray-300') Vũ Hoàng Nam canceled a Deluxe Room booking
+                p.text-xs.text-gray-500.mt-1(class='dark:text-gray-400') 1 hour ago
+              button.text-gray-400(class='hover:text-gray-500 dark:hover:text-gray-300')
+                i.ri-close-line
+          .p-4(class='hover:bg-gray-50 dark:hover:bg-gray-700')
+            .flex.items-start
+              .w-8.h-8.rounded-full.bg-purple-100.flex.items-center.justify-center.text-purple-500(class='dark:bg-purple-900/30 dark:text-purple-300')
+                i.ri-customer-service-line
+              .ml-3.flex-1
+                p.text-sm.font-medium.text-gray-800(class='dark:text-white') Support request
+                p.text-sm.text-gray-600(class='dark:text-gray-300') Room 502 needs technical support for TV
+                p.text-xs.text-gray-500.mt-1(class='dark:text-gray-400') 2 hours ago
+              button.text-gray-400(class='hover:text-gray-500 dark:hover:text-gray-300')
+                i.ri-close-line
+        .p-4.border-t.text-center(class='dark:border-gray-700')
+          button.text-primary.text-sm.font-medium(class='hover:text-primary-dark dark:text-primary-light')
+            | View all notifications
+    // infor
+    .relative
+      button#user-menu-button.flex.items-center.space-x-2(class='focus:outline-none')
+        img.w-8.h-8.rounded-full.object-cover(src='', alt=user.username)
+        span.hidden.text-sm.font-medium.text-gray-700(class='md:block dark:text-gray-200') #{user.fullName}
+        i.ri-arrow-down-s-line
+      #user-dropdown.absolute.right-0.mt-2.w-48.bg-white.rounded-lg.shadow-lg.py-1.hidden.z-50(class='dark:bg-gray-800')
+        a.block.px-4.py-2.text-sm.text-gray-700(href='/admin/my-account', class='dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700')
+          i.ri-user-line.mr-2
+          | Profile
+        a.block.px-4.py-2.text-sm.text-gray-700(href='#', class='dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700')
+          i.ri-settings-line.mr-2
+          | Settings
+        .border-t(class='dark:border-gray-700')
+        a.block.px-4.py-2.text-sm.text-red-600(href='/admin/auth/logout', class='dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700')
+          i.ri-logout-box-line.mr-2
+          | Logout

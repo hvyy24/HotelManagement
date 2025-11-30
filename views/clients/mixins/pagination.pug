@@ -1,0 +1,39 @@
+mixin pagination(objectPagination)
+    nav(aria-label='Page navigation', class="flex justify-center mt-6")
+        ul(class="inline-flex items-center -space-x-px")
+            if(objectPagination.currentPage > 1)
+                li
+                    button(
+                        class="px-3 py-2 ml-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white",
+                        button-pagination=objectPagination.currentPage - 1
+                    )
+                        span(aria-hidden='true') &laquo;
+            else
+                li
+                    button(
+                        class="px-3 py-2 ml-0 leading-tight bg-white border border-gray-300 rounded-l-lg opacity-50 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400",
+                        button-pagination=objectPagination.lastPage
+                    ) Go to Last
+
+            - for (var i = 1; i <= objectPagination.totalPage; i++)
+                li
+                    button(
+                        class=`px-3 py-2 leading-tight border border-gray-300 ${objectPagination.currentPage == i 
+                            ? "text-white bg-blue-500 hover:bg-blue-600 border-blue-500 dark:bg-blue-600 dark:border-blue-500" 
+                            : "text-gray-500 bg-white hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"}`,
+                        button-pagination=i
+                    ) #{i}
+            
+            if(objectPagination.currentPage < objectPagination.totalPage)
+                li
+                    button(
+                        class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white",
+                        button-pagination=objectPagination.currentPage + 1
+                    )
+                        span(aria-hidden='true') &raquo;
+            else
+                li
+                    button(
+                        class="px-3 py-2 leading-tight bg-white border border-gray-300 rounded-r-lg opacity-50 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400",
+                        button-pagination=objectPagination.firstPage
+                    ) Go to First

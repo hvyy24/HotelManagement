@@ -1,0 +1,8 @@
+mixin alert-error(time)
+    - if(messages.error)
+        div(show-alert-error data-time=time)
+            span.alert-icon
+                i.ri-error-warning-line
+            span.alert-message #{messages.error}
+            button(type="button" close-alert aria-label="Đóng" class="alert-icon")
+                i.ri-close-line

@@ -1,0 +1,181 @@
+extends ../../layouts/default.pug
+block main 
+    if(role.permissions.includes("rooms-category_edit"))
+        // Edit Form (Hidden by default)
+        #editRoom
+            .flex.items-center.justify-between.p-6.border-b
+                h3.text-xl.font-semibold.text-gray-800 Chỉnh sửa phòng
+            div(class="p-6 max-h-[85vh] overflow-y-auto")
+                div #{data}
+                form(
+                    action = `/admin/room/edit/${room._id}?_method=PATCH`  
+                    id = "form-create-product"
+                    method = "POST"
+                    enctype="multipart/form-data"
+                )
+                    div(class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6")
+                        //- Ma phong
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(for="roomNumber") Mã phòng
+                            input.w-full.px-4.py-2.border.border-gray-300.rounded(value=room.roomNumber type='text', id="roomNumber", name="roomNumber", required, class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary', placeholder='Nhập mã phòng')
+                        //- Ten phong
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(for="roomName") Tên phòng
+                            input.w-full.px-4.py-2.border.border-gray-300.rounded(value=room.roomName type='text', id="roomName", name="roomName", required, class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary', placeholder='Nhập tên phòng')
+                        //- Loai phong
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(for="roomType") Loại phòng
+                            .relative
+                                select.w-full.px-4.py-2.border.border-gray-300.rounded.appearance-none.pr-8(value=room.roomType class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary' id="roomType" name="roomType")
+                                    option(value=roomType) Chọn loại phòng
+                                    option(value='Standard') Standard
+                                    option(value='Deluxe') Deluxe
+                                    option(value='Suite') Suite
+                                    option(value='Family') Family
+                                    option(value='Executive') Executive
+                                .absolute.inset-y-0.right-0.flex.items-center.px-2.pointer-events-none
+                                    i.ri-arrow-down-s-line.text-gray-400
+                        //- Giá phòng
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(class="price") Giá phòng
+                            input.w-full.px-4.py-2.border.border-gray-300.rounded(value=room.price, type='number', id="price", name="price", min="0", required, class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary', placeholder='Nhập giá phòng')
+                        //- Giảm giá
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(class="discount") % Giảm giá
+                            input.w-full.px-4.py-2.border.border-gray-300.rounded(value=room.discount, id="discount", name="discountPercentage", class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary', placeholder='Nhập discount')    
+                        //- Trạng thái
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(class="status") Trạng thái
+                            .relative
+                                select.w-full.px-4.py-2.border.border-gray-300.rounded.appearance-none.pr-8(value=room.status id="status", name="status", class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary')
+                                    option(value=room.status) Ch&#x1ECD;n tr&#x1EA1;ng th&aacute;i
+                                    option(value='Available') Tr&#x1ED1;ng
+                                    option(value='Booked') Đang thuê
+                                    option(value='Cleaning') &Dstrok;ang d&#x1ECD;n
+                                    option(value='Under Maintenance') B&#x1EA3;o tr&igrave;
+                                .absolute.inset-y-0.right-0.flex.items-center.px-2.pointer-events-none
+                                    i.ri-arrow-down-s-line.text-gray-400
+                        //- Sức chứa
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2 S&#x1EE9;c ch&#x1EE9;a
+                            .flex.items-center.space-x-4
+                                .flex.items-center
+                                    label.block.text-sm.font-medium.text-gray-700.mr-2 Ng&#x1B0;&#x1EDD;i l&#x1EDB;n:
+                                    input.w-16.px-2.py-1.border.border-gray-300.rounded(value=room.capacity type='number', min='1', max='10', class='focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary')
+                                .flex.items-center
+                                    label.block.text-sm.font-medium.text-gray-700.mr-2 Tr&#x1EBB; em:
+                                    input.w-16.px-2.py-1.border.border-gray-300.rounded(type='number', min='0', max='10', value='1', class='focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary')
+                        //- Position
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(class="position") Vị trí phòng
+                            input.w-full.px-4.py-2.border.border-gray-300.rounded(type='number', id="position", name="position", class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary', placeholder='Tự động tăng')    
+                        //- Số lượng phòng
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(class="numberOfRoom") Số lượng phòng
+                            input.w-full.px-4.py-2.border.border-gray-300.rounded(value=room.numberOfRoom, type='number', id="numberOfRoom", name="numberOfRoom", class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary', placeholder='Nhập số lượng phòng') 
+                        //- Diện tích
+                        div(class="form-group")
+                            label.block.text-sm.font-medium.text-gray-700.mb-2(class="area") Diện tích
+                            input.w-full.px-4.py-2.border.border-gray-300.rounded(value=room.area type='number', id="area", name="area", required, class='form-control focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary', placeholder='Nhập diện tích phòng (m2)')    
+                    //- Tiện nghi
+                    .mb-6
+                        label.block.text-sm.font-medium.text-gray-700.mb-2 Ti&#x1EC7;n nghi
+                        .grid.grid-cols-2.gap-3(class='md:grid-cols-3')
+                            .flex.items-center
+                                #wifi.custom-checkbox
+                                label.text-sm.text-gray-700 Wi-Fi
+                            .flex.items-center
+                                #ac.custom-checkbox
+                                label.text-sm.text-gray-700 &Dstrok;i&#x1EC1;u h&ograve;a
+                            .flex.items-center
+                                #tv.custom-checkbox
+                                label.text-sm.text-gray-700 TV
+                            .flex.items-center
+                                #fridge.custom-checkbox
+                                label.text-sm.text-gray-700 T&#x1EE7; l&#x1EA1;nh
+                            .flex.items-center
+                                #balcony.custom-checkbox
+                                label.text-sm.text-gray-700 Ban c&ocirc;ng
+                            .flex.items-center
+                                #breakfast.custom-checkbox
+                                label.text-sm.text-gray-700 B&#x1EEF;a s&aacute;ng
+                    //- Mô tả
+                    .mb-6
+                        label.block.text-sm.font-medium.text-gray-700.mb-2(class="desc") Mô tả
+                        //- Toolbar
+                        #toolbar-container
+                            span.ql-formats
+                                select.ql-header
+                                    option(selected)
+                                    option(value="1") Heading
+                                    option(value="2") Subheading
+                            select.ql-align
+                            span.ql-formats
+                                button.ql-bold
+                                button.ql-italic
+                                button.ql-underline
+                            span.ql-formats
+                                button.ql-list(value="ordered")
+                                button.ql-list(value="bullet")
+                        //- Editor
+                        #editor-container #{room.description}
+                    //- Hình Ảnh
+                    .mb-6.form-group(data-upload-image)
+                        label.block.text-sm.font-medium.text-gray-700.mb-2(for="thumbnail") Hình ảnh phòng
+                        label(class="cursor-pointer flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-300 rounded-lg hover:border-primary hover:bg-gray-50 transition")
+                            .flex.flex-col.items-center.justify-center
+                                .mb-3.bg-gray-100.p-3.rounded-full
+                                    i.ri-upload-cloud-line.text-3xl.text-gray-400
+                                p.text-sm.text-gray-600 Kéo và thả hoặc nhấn để tải lên
+                                p.text-xs.text-gray-400 PNG, JPG (tối đa 5MB)
+                            input.hidden(data-upload-image-input, type="file", id="thumbnail", name="thumbnail", multiple, accept="image/*")
+                            img(src=room.thumbnail, data-upload-image-preview, class="image-preview")
+                        ul#file-list.mt-4.text-sm.text-gray-600.space-y-1
+                        //- 
+                        .flex.justify-center.space-x-4.mt-3
+                            // Nút Thêm phòng
+                            button(
+                                type="submit"
+                                class="px-4 py-2 min-w-[110px] flex items-center justify-center gap-2 bg-primary text-white rounded whitespace-nowrap hover:bg-primary/90"
+                            )
+                                i.ri-add-line.text-lg
+                                | Chinh sửa
+
+                            // Nút Huỷ
+                            a(
+                                href="http://localhost:3000/admin/room"
+                                type="button"
+                                class="px-4 py-2 min-w-[110px] flex items-center justify-center gap-2 border border-gray-300 rounded text-gray-700 whitespace-nowrap hover:bg-gray-100"
+                            )
+                                i.ri-close-line.text-lg
+                                | Huỷ
+                        
+    block scripts
+        script(src="https://cdn.quilljs.com/1.3.6/quill.js")
+        script(src="/admin/js/room.js")
+        script.
+            // upload anh
+            const uploadImage = document.querySelector("[data-upload-image]");
+            if (uploadImage) {
+            const uploadImageInput = uploadImage.querySelector(
+                "[data-upload-image-input]"
+            );
+            const uploadImagePreview = uploadImage.querySelector(
+                "[data-upload-image-preview]"
+            );
+            
+            uploadImageInput.addEventListener("change", (e) => {
+                console.log(e);
+                const file = e.target.files[0];
+                if (file) {
+                uploadImagePreview.src = URL.createObjectURL(file);
+                }
+            });
+            }
+            //- mo ta
+            var quill = new Quill('#editor-container', {
+            modules: {
+            toolbar: '#toolbar-container'
+            },
+            theme: 'snow'
+            });

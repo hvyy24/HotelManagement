@@ -1,0 +1,24 @@
+doctype html 
+html 
+    head 
+        meta(charset='UTF-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1.0')
+        title Vietnam Travel Tours - Kh&aacute;m ph&aacute; Vi&#x1EC7;t Nam
+        //- travel
+        link(rel='preconnect', href='https://fonts.googleapis.com')
+        link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin='')
+        link(href='https://fonts.googleapis.com/css2?family=Pacifico&display=swap', rel='stylesheet')
+        link(href='https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap', rel='stylesheet')
+        link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css')
+        script(src='https://cdn.tailwindcss.com/3.4.16')
+        script(src='https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js')
+        //- nhung css
+
+        link(rel="stylesheet", href="/client/css/travel.css")
+        link(rel="stylesheet", href="/General/general.css")
+    body.bg-white
+        include ../partials/header-travel.pug
+        block main
+
+        //- script for tralvel
+        script(src="/client/js/travel.js")
